@@ -1,0 +1,30 @@
+/* 5. MAIN PAGE LAYOUT */
+
+.container {
+    width: min(1250px, 92%);
+    margin: 38px auto;
+    flex: 1;
+    min-width: 0;
+    animation: fadeUp 0.55s ease both;
+}
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 27px;
+}
+
+.page-heading h1 {
+    margin: 0;
+    font-size: clamp(27px, 4vw, 36px);
+    line-height: 1.25;
+    letter-spacing: -0.8px;
+}
+
+.page-heading p {
+    margin: 9px 0 0;
+    color: var(--muted);
+}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Log In | SmartBudget AI{% endblock %}
+
+{% block content %}
+<section class="auth-layout auth-login-layout">
+    <aside class="auth-showcase">
+        <a class="auth-mini-brand" href="{% url 'home' %}">SmartBudget <span>AI</span></a>
+        <div class="auth-showcase-content">
+            <p class="section-eyebrow">YOUR FINANCES, IN FOCUS.</p>
+            <h1>Welcome back<br><span>to your future.</span></h1>
+            <p>Pick up where you left off. Review your activity, keep budgets on track, and make every decision count.</p>
+            <div class="auth-highlight">
+                <span class="auth-highlight-mark">✦</span>
+                <div><strong>A clearer view of your money.</strong><p>One workspace for your financial routine.</p></div>
+            </div>
+        </div>
+        <p class="auth-showcase-footer">YOUR NEXT MOVE STARTS HERE.</p>
+    </aside>
+
+    <div class="auth-form-side">
+        <div class="auth-card auth-login-card">
+            <p class="section-eyebrow">WELCOME BACK</p>
+            <h2>Log in to SmartBudget</h2>
+            <p class="auth-subtitle">Enter your account details to continue.</p>
+
+            {% if form.non_field_errors %}
+                <div class="auth-errors" role="alert">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <form method="post" class="auth-form">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="auth-field">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.help_text %}
+                            <div class="auth-help">{{ field.help_text|safe }}</div>
+                        {% endif %}
+                        {% for error in field.errors %}
+                            <p class="auth-field-error" role="alert">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+
+                {% if next %}
+                    <input type="hidden" name="next" value="{{ next }}">
+                {% endif %}
+
+                <button class="button auth-submit" type="submit">Log in <span aria-hidden="true">→</span></button>
+            </form>
+
+            <p class="auth-switch">Don't have an account? <a href="{% url 'signup' %}">Create one</a></p>
+            <a class="auth-back-link" href="{% url 'home' %}">← Back to homepage</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

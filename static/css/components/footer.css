@@ -1,0 +1,13 @@
+/* 13. FOOTER */
+
+.site-footer {
+    padding: 27px 15px;
+    text-align: center;
+    color: #737d90;
+    font-size: 13px;
+    border-top: 1px solid rgba(255, 255, 255, 0.035);
+}
+
+.site-footer span {
+    color: var(--gold);
+}

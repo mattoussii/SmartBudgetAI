@@ -1,0 +1,29 @@
+/* Interactive dashboard charts */
+.dashboard-chart-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+    gap: 17px;
+    margin-bottom: 17px;
+}
+.chart-panel { min-width: 0; }
+.chart-canvas-wrap {
+    position: relative;
+    width: 100%;
+    height: 285px;
+}
+.category-chart-wrap {
+    max-width: 440px;
+    height: 285px;
+    margin: 0 auto;
+}
+.chart-empty {
+    min-height: 230px;
+    justify-content: center;
+}
+@media (max-width: 900px) {
+    .dashboard-chart-grid { grid-template-columns: 1fr; }
+    .category-chart-wrap { max-width: 380px; }
+}
+@media (max-width: 480px) {
+    .chart-canvas-wrap { height: 245px; }
+}

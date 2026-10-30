@@ -1,0 +1,165 @@
+/* 2. RESET & GLOBAL STYLES */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    isolation: isolate;
+    overflow-x: clip;
+
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    line-height: 1.65;
+    font-size: 15px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    line-height: 1.3;
+    color: var(--text);
+}
+
+p {
+    margin-top: 0;
+}
+
+a {
+    color: var(--gold-light);
+    transition: color var(--transition);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 3px;
+}
+
+img,
+svg,
+canvas,
+video {
+    max-width: 100%;
+}
+
+/* 3. ANIMATED BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -30%;
+    z-index: -2;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 18% 25%,
+            rgba(212, 175, 55, 0.13),
+            transparent 32%
+        ),
+        radial-gradient(
+            ellipse at 82% 65%,
+            rgba(157, 121, 32, 0.12),
+            transparent 32%
+        ),
+        radial-gradient(
+            ellipse at 55% 5%,
+            rgba(255, 220, 120, 0.045),
+            transparent 28%
+        );
+
+    animation: ambientGlow 20s ease-in-out infinite alternate;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(
+            rgba(212, 175, 55, 0.028) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(212, 175, 55, 0.028) 1px,
+            transparent 1px
+        );
+
+    background-size: 52px 52px;
+
+    mask-image: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.85),
+        transparent 90%
+    );
+
+    animation: gridDrift 40s linear infinite;
+}
+
+@keyframes ambientGlow {
+    0% {
+        transform: translate3d(-1%, -1%, 0);
+    }
+
+    50% {
+        transform: translate3d(2%, 2%, 0);
+    }
+
+    100% {
+        transform: translate3d(-1%, 3%, 0);
+    }
+}
+
+@keyframes gridDrift {
+    from {
+        background-position: 0 0, 0 0;
+    }
+
+    to {
+        background-position: 52px 52px, 52px 52px;
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes goldPulse {
+    0%,
+    100% {
+        box-shadow: 0 0 8px rgba(212, 175, 55, 0.12);
+    }
+
+    50% {
+        box-shadow: 0 0 22px rgba(212, 175, 55, 0.28);
+    }
+}

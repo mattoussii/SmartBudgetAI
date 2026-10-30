@@ -1,0 +1,90 @@
+/* 12. FORMS */
+
+.form-card {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: clamp(22px, 5vw, 42px);
+}
+
+.form-card h1 {
+    margin: 0 0 8px;
+    font-size: clamp(27px, 4vw, 36px);
+}
+
+.form-intro {
+    color: var(--muted);
+    margin: 0 0 28px;
+}
+
+.form-group {
+    min-width: 0;
+    margin-bottom: 21px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+    color: #e7e9ef;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea,
+input,
+select,
+textarea {
+    color-scheme: dark;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    min-height: 49px;
+    padding: 12px 14px;
+
+    border: 1px solid #343b4b;
+    border-radius: 10px;
+
+    background: #10141d;
+    color: var(--text);
+    font: inherit;
+
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+.form-group textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.10);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #737d90;
+}
+
+.helptext,
+.form-help {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.errorlist {
+    color: #fda4af;
+    font-size: 14px;
+    padding-left: 20px;
+}

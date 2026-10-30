@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}{% if form.instance.pk %}Edit Category{% else %}Add Category{% endif %} | SmartBudget AI{% endblock %}
+
+{% block content %}
+<section class="category-form-page">
+    <section class="page-heading category-page-heading">
+        <div>
+            <p class="section-eyebrow">ORGANIZATION</p>
+            <h1>{% if form.instance.pk %}Edit Category{% else %}Create a category{% endif %}</h1>
+            <p>Create a clear category for your income or expenses.</p>
+        </div>
+        <a class="button button-outline" href="{% url 'category-list' %}">← Back to categories</a>
+    </section>
+
+    <section class="category-form-layout">
+        <aside class="category-form-aside">
+            <span class="category-form-aside-icon" aria-hidden="true">⌘</span>
+            <p class="section-eyebrow">STAY ORGANIZED</p>
+            <h2>Know where your money goes.</h2>
+            <p>Categories help you classify transactions and understand your financial activity.</p>
+            <div class="category-form-tip">
+                <strong>Keep it simple</strong>
+                <span>Choose a short name that clearly describes the income source or expense.</span>
+            </div>
+        </aside>
+
+        <section class="category-form-panel">
+            <div class="category-form-panel-heading">
+                <p class="section-eyebrow">CATEGORY DETAILS</p>
+                <h2>{% if form.instance.pk %}Update category details{% else %}Set up your category{% endif %}</h2>
+            </div>
+
+            {% if messages %}
+                <ul class="messages">
+                    {% for message in messages %}
+                        <li class="{{ message.tags }}">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            <form method="post" class="themed-form category-enhanced-form">
+                {% csrf_token %}
+                {% if form.non_field_errors %}
+                    <div class="form-errors" role="alert">{{ form.non_field_errors }}</div>
+                {% endif %}
+
+                {% for field in form %}
+                    <div class="form-group category-field-group">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.help_text %}
+                            <small class="form-help">{{ field.help_text }}</small>
+                        {% endif %}
+                        {% for error in field.errors %}
+                            <p class="field-error" role="alert">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+
+                <div class="category-form-actions">
+                    <button type="submit" class="button">{% if form.instance.pk %}Save changes{% else %}Create category{% endif %}</button>
+                    <a class="button button-secondary" href="{% url 'category-list' %}">Cancel</a>
+                </div>
+            </form>
+        </section>
+    </section>
+</section>
+{% endblock %}

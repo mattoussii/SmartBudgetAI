@@ -1,0 +1,219 @@
+/* NAVIGATION + GLOBAL RETURN BUTTON — append to smartbudget.css */
+
+/* Keep the brand and navigation aligned and prevent nav controls
+   from inheriting generic form/button styles. */
+.navbar {
+    min-height: 70px;
+    flex-wrap: nowrap;
+    gap: 22px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: 5px;
+    min-width: 0;
+}
+
+.nav-links > .nav-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 9px 13px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    color: #c4c9d4;
+    background: transparent;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: color .2s ease, background .2s ease, border-color .2s ease;
+}
+
+.nav-links > .nav-link:hover,
+.nav-links > .nav-link.active {
+    color: var(--gold-light, #f4d778);
+    background: rgba(212, 175, 55, .09);
+    border-color: rgba(212, 175, 55, .18);
+}
+
+.nav-links > .nav-link:focus-visible,
+.nav-cta:focus-visible,
+.nav-button:focus-visible,
+.back-dashboard-link:focus-visible {
+    outline: 2px solid var(--gold-light, #f4d778);
+    outline-offset: 3px;
+}
+
+.nav-user {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1px;
+    max-width: 190px;
+    min-width: 0;
+    padding: 0 10px;
+    color: var(--muted, #9ba3b4);
+    font-size: 11px;
+    line-height: 1.25;
+    white-space: nowrap;
+}
+
+.nav-user-label {
+    color: #737d90;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.nav-user strong {
+    overflow: hidden;
+    color: #dce0e8;
+    font-size: 12px;
+    font-weight: 650;
+    text-overflow: ellipsis;
+}
+
+.nav-links .logout-form {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+.nav-links .nav-button.logout-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 41px;
+    padding: 8px 15px;
+    border: 1px solid rgba(212, 175, 55, .28);
+    border-radius: 10px;
+    background: rgba(212, 175, 55, .025);
+    color: var(--gold-light, #f4d778);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 750;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.nav-links .nav-button.logout-button:hover {
+    transform: translateY(-1px);
+    border-color: var(--gold, #d4af37);
+    background: rgba(212, 175, 55, .10);
+}
+
+.nav-links > .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 41px;
+    padding: 9px 16px;
+    border: 1px solid rgba(244, 215, 120, .65);
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--gold-light, #f4d778), #c49b2e);
+    color: #17140b;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform .2s ease, filter .2s ease;
+}
+
+.nav-links > .nav-cta:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+    color: #17140b;
+}
+
+/* A consistent dashboard return control on every authenticated
+   page except the dashboard itself. */
+.global-back-row {
+    display: flex;
+    align-items: center;
+    margin: 0 0 22px;
+}
+
+.back-dashboard-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 38px;
+    padding: 8px 13px;
+    border: 1px solid rgba(212, 175, 55, .24);
+    border-radius: 9px;
+    background: rgba(212, 175, 55, .045);
+    color: var(--gold-light, #f4d778);
+    font-size: 12px;
+    font-weight: 750;
+    text-decoration: none;
+    transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.back-dashboard-link span:first-child {
+    font-size: 17px;
+    line-height: 1;
+}
+
+.back-dashboard-link:hover {
+    transform: translateX(-2px);
+    border-color: rgba(212, 175, 55, .55);
+    background: rgba(212, 175, 55, .10);
+    color: #fff0b2;
+}
+
+@media (max-width: 1100px) {
+    .navbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        padding: 14px 4%;
+    }
+
+    .nav-links {
+        align-items: center;
+        gap: 5px;
+    }
+
+    .nav-links > .nav-link {
+        min-height: 36px;
+        padding: 7px 9px;
+        font-size: 11px;
+    }
+
+    .nav-user {
+        max-width: 100%;
+        flex-basis: 100%;
+        padding: 5px 8px;
+    }
+
+    .nav-links .nav-button.logout-button,
+    .nav-links > .nav-cta {
+        min-height: 37px;
+        padding: 7px 11px;
+        font-size: 11px;
+    }
+
+    .global-back-row {
+        margin-bottom: 17px;
+    }
+}

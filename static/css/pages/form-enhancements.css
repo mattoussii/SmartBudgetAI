@@ -1,0 +1,283 @@
+/* Add these styles to the END of static/css/smartbudget.css.
+   They reuse the existing dark/gold theme and shared base.html navigation. */
+
+.themed-form-card {
+    max-width: 900px;
+    margin: 28px auto 48px;
+    overflow: hidden;
+}
+
+.themed-form-card > .card-body {
+    padding: clamp(22px, 4vw, 38px);
+}
+
+.form-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.form-card-heading h2 {
+    margin: 0 0 6px;
+    font-size: 22px;
+}
+
+.form-card-heading p {
+    margin: 0;
+}
+
+.themed-form .form-group {
+    margin-bottom: 22px;
+}
+
+.themed-form .form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--text, #f3f4f6);
+    font-weight: 700;
+}
+
+.themed-form input,
+.themed-form select,
+.themed-form textarea {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid rgba(212, 175, 55, .28);
+    border-radius: 10px;
+    background: #0c0f16;
+    color: var(--text, #f3f4f6);
+    font: inherit;
+    color-scheme: dark;
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.themed-form textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.themed-form input:focus,
+.themed-form select:focus,
+.themed-form textarea:focus {
+    outline: none;
+    border-color: var(--gold-light, #f4d778);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, .13);
+}
+
+.form-help {
+    display: block;
+    margin-top: 7px;
+    color: var(--muted, #9ca3af);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.field-error,
+.form-errors,
+.themed-form .errorlist {
+    margin: 8px 0 0;
+    color: #ff7189;
+    font-size: 13px;
+}
+
+.form-errors {
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 83, 112, .3);
+    border-radius: 10px;
+    background: rgba(255, 83, 112, .08);
+}
+
+.form-actions {
+    margin-top: 28px;
+}
+
+.button-secondary {
+    background: #202530;
+    color: var(--text, #f3f4f6);
+    border: 1px solid #343b49;
+}
+
+.button-secondary:hover {
+    background: #2a303d;
+}
+
+.button-outline {
+    background: transparent;
+    color: var(--gold-light, #f4d778);
+    border: 1px solid rgba(212, 175, 55, .35);
+}
+
+.button-outline:hover {
+    background: rgba(212, 175, 55, .08);
+}
+
+.delete-confirm-card {
+    max-width: 1000px;
+    margin: 34px auto 60px;
+    padding: clamp(24px, 5vw, 48px);
+    border: 1px solid rgba(212, 175, 55, .45);
+    border-radius: 22px;
+    background: linear-gradient(145deg, rgba(24, 28, 38, .98), rgba(12, 14, 20, .98));
+}
+
+.delete-warning-icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 22px;
+    border: 1px solid rgba(255, 173, 66, .35);
+    border-radius: 15px;
+    background: rgba(255, 173, 66, .10);
+    color: #ffb44d;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.delete-confirm-card h1 {
+    margin: 0 0 12px;
+}
+
+.form-intro {
+    max-width: 760px;
+    color: var(--muted, #9ca3af);
+    line-height: 1.7;
+}
+
+.transaction-detail-panel {
+    margin: 26px 0;
+    padding: 18px 22px;
+    border: 1px solid rgba(212, 175, 55, .22);
+    border-radius: 14px;
+    background: #0b0e14;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, .07);
+}
+
+.detail-row:last-child {
+    border-bottom: 0;
+}
+
+.detail-row > span {
+    color: var(--muted, #9ca3af);
+}
+
+.detail-row > strong {
+    max-width: 70%;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.category-overview,
+.budget-overview {
+    margin-bottom: 28px;
+}
+
+.category-name {
+    font-weight: 700;
+}
+
+.category-table th,
+.budget-table th {
+    white-space: nowrap;
+}
+
+.budget-table .money-cell {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.budget-status-cell {
+    min-width: 155px;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 10px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-ok {
+    color: #65e6a2;
+    background: rgba(46, 204, 113, .12);
+    border-color: rgba(46, 204, 113, .2);
+}
+
+.status-warning {
+    color: #f5cb68;
+    background: rgba(245, 185, 66, .12);
+    border-color: rgba(245, 185, 66, .2);
+}
+
+.status-over {
+    color: #ff7189;
+    background: rgba(255, 83, 112, .12);
+    border-color: rgba(255, 83, 112, .2);
+}
+
+.progress-track {
+    width: 130px;
+    height: 7px;
+    margin: 10px 0 6px;
+    overflow: hidden;
+    border-radius: 99px;
+    background: #292e39;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: inherit;
+}
+
+.progress-ok { background: #3edb91; }
+.progress-warning { background: #f5bd4f; }
+.progress-over { background: #ff5473; }
+
+.progress-label {
+    color: var(--muted, #9ca3af);
+    font-size: 12px;
+}
+
+.amount-income {
+    color: #43df91;
+    font-weight: 800;
+}
+
+.amount-expense {
+    color: #ff7189;
+    font-weight: 800;
+}
+
+@media (max-width: 650px) {
+    .form-card-heading {
+        align-items: flex-start;
+    }
+
+    .detail-row {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .detail-row > strong {
+        max-width: 100%;
+        text-align: left;
+    }
+
+    .themed-form-card {
+        margin-top: 20px;
+    }
+}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Delete Transaction | SmartBudget AI{% endblock %}
+
+{% block content %}
+<section class="card delete-confirm-card">
+    <div class="delete-warning-icon" aria-hidden="true">!</div>
+    <p class="section-eyebrow">CONFIRM ACTION</p>
+    <h1>Delete transaction?</h1>
+    <p class="form-intro">Please confirm that you want to permanently delete this transaction. This action cannot be undone.</p>
+
+    <div class="transaction-detail-panel">
+        <div class="detail-row">
+            <span>Type</span>
+            <strong>{{ transaction.get_type_display }}</strong>
+        </div>
+        <div class="detail-row">
+            <span>Category</span>
+            <strong>{{ transaction.category.name }}</strong>
+        </div>
+        <div class="detail-row">
+            <span>Amount</span>
+            <strong class="{% if transaction.type == 'INCOME' %}amount-income{% else %}amount-expense{% endif %}">{{ transaction.amount|floatformat:3 }} TND</strong>
+        </div>
+        <div class="detail-row">
+            <span>Date</span>
+            <strong>{{ transaction.date|date:"d M Y" }}</strong>
+        </div>
+        <div class="detail-row">
+            <span>Description</span>
+            <strong>{{ transaction.description|default:"—" }}</strong>
+        </div>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="button-row form-actions">
+            <button type="submit" class="button button-danger">Confirm delete</button>
+            <a class="button button-secondary" href="{% url 'transaction-list' %}">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

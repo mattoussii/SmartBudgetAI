@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Add Transaction | SmartBudget AI{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="section-eyebrow">FINANCIAL ACTIVITY</p>
+        <h1>{% if form.instance.pk %}Edit Transaction{% else %}Add Transaction{% endif %}</h1>
+        <p>Record an income or expense in your financial history.</p>
+    </div>
+    <a class="button button-outline" href="{% url 'transaction-list' %}">← Back to transactions</a>
+</section>
+
+<section class="card form-card themed-form-card">
+    <div class="card-body">
+        <div class="form-card-heading">
+            <span class="overview-icon" aria-hidden="true">↗</span>
+            <div>
+                <h2>{% if form.instance.pk %}Update transaction{% else %}Transaction details{% endif %}</h2>
+                <p class="muted">Enter the details below. Fields marked as required must be completed.</p>
+            </div>
+        </div>
+
+        <form method="post" class="themed-form">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="form-errors" role="alert">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <small class="form-help">{{ field.help_text }}</small>
+                    {% endif %}
+                    {% for error in field.errors %}
+                        <p class="field-error" role="alert">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <div class="button-row form-actions">
+                <button type="submit" class="button">{% if form.instance.pk %}Save changes{% else %}Save transaction{% endif %}</button>
+                <a class="button button-secondary" href="{% url 'transaction-list' %}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const typeSelect = document.getElementById("id_type");
+    const categorySelect = document.getElementById("id_category");
+
+    if (!typeSelect || !categorySelect) return;
+
+    const categoryTypes = {};
+    const rawTypes = categorySelect.dataset.categoryTypes || "";
+
+    rawTypes.split(",").forEach(function (item) {
+        if (!item) return;
+        const parts = item.split(":");
+        if (parts.length >= 2) categoryTypes[parts[0]] = parts[1];
+    });
+
+    function filterCategories() {
+        const selectedType = typeSelect.value;
+        let selectedOptionStillValid = false;
+
+        Array.from(categorySelect.options).forEach(function (option) {
+            if (!option.value) {
+                option.hidden = false;
+                return;
+            }
+
+            const optionType = categoryTypes[option.value];
+            // If the view does not supply category type metadata, leave options available.
+            if (!optionType) {
+                option.hidden = false;
+                if (option.selected) selectedOptionStillValid = true;
+                return;
+            }
+
+            const matches = optionType === selectedType;
+            option.hidden = !matches;
+            if (matches && option.selected) selectedOptionStillValid = true;
+        });
+
+        if (!selectedOptionStillValid) categorySelect.value = "";
+    }
+
+    typeSelect.addEventListener("change", filterCategories);
+    filterCategories();
+});
+</script>
+{% endblock %}

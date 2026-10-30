@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}{% if form.instance.pk %}Edit Budget{% else %}Add Budget{% endif %} | SmartBudget AI{% endblock %}
+
+{% block content %}
+<section class="budget-form-page">
+    <section class="page-heading budget-page-heading">
+        <div>
+            <p class="section-eyebrow">SPENDING CONTROL</p>
+            <h1>{% if form.instance.pk %}Edit Budget{% else %}Create a budget{% endif %}</h1>
+            <p>Define a monthly spending limit for one of your expense categories.</p>
+        </div>
+        <a class="button button-outline" href="{% url 'budget-list' %}">← Back to budgets</a>
+    </section>
+
+    <section class="budget-form-layout">
+        <aside class="budget-form-aside">
+            <span class="budget-form-aside-icon" aria-hidden="true">▥</span>
+            <p class="section-eyebrow">PLAN WITH PURPOSE</p>
+            <h2>Give every expense a limit.</h2>
+            <p>Choose a category, select the month, and set the maximum amount you want to spend.</p>
+            <div class="budget-form-tip">
+                <strong>Helpful tip</strong>
+                <span>SmartBudget compares recorded expenses with this limit and flags usage at 80% or more.</span>
+            </div>
+        </aside>
+
+        <section class="budget-form-panel">
+            <div class="budget-form-panel-heading">
+                <div>
+                    <p class="section-eyebrow">BUDGET DETAILS</p>
+                    <h2>{% if form.instance.pk %}Update your budget{% else %}Set your spending limit{% endif %}</h2>
+                </div>
+            </div>
+
+            {% if messages %}
+                <ul class="messages">
+                    {% for message in messages %}
+                        <li class="{{ message.tags }}">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            <form method="post" class="themed-form budget-enhanced-form">
+                {% csrf_token %}
+                {% if form.non_field_errors %}
+                    <div class="form-errors" role="alert">{{ form.non_field_errors }}</div>
+                {% endif %}
+
+                {% for field in form %}
+                    <div class="form-group budget-field-group">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.help_text %}
+                            <small class="form-help">{{ field.help_text }}</small>
+                        {% endif %}
+                        {% for error in field.errors %}
+                            <p class="field-error" role="alert">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+
+                <div class="budget-form-actions">
+                    <button type="submit" class="button">{% if form.instance.pk %}Save changes{% else %}Create budget{% endif %}</button>
+                    <a class="button button-secondary" href="{% url 'budget-list' %}">Cancel</a>
+                </div>
+            </form>
+        </section>
+    </section>
+</section>
+{% endblock %}

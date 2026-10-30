@@ -1,0 +1,76 @@
+.dashboard-insights-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 17px;
+}
+.insight-panel { min-width: 0; }
+.insight-panel .dashboard-panel-heading { margin-bottom: 16px; }
+.insight-symbol {
+    display: grid;
+    place-items: center;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(212,175,55,.25);
+    border-radius: 11px;
+    background: rgba(212,175,55,.08);
+    color: #f4d778;
+    font-size: 19px;
+}
+.insight-primary-value {
+    margin: 8px 0;
+    font-size: clamp(24px, 2.5vw, 34px);
+    font-weight: 850;
+    letter-spacing: -.8px;
+    overflow-wrap: anywhere;
+}
+.insight-category-name {
+    margin: 8px 0 0;
+    color: #f4d778;
+    font-size: 17px;
+    font-weight: 750;
+}
+.insight-explanation {
+    margin: 6px 0 0;
+    color: var(--muted, #9ca3af);
+    font-size: 12px;
+    line-height: 1.6;
+}
+.insight-alerts-panel { grid-column: 1 / -1; }
+.insight-alert-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+.insight-alert {
+    display: grid;
+    gap: 5px;
+    padding: 13px 15px;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 12px;
+    background: rgba(255,255,255,.025);
+}
+.insight-alert strong { font-size: 12px; }
+.insight-alert span {
+    color: var(--muted, #9ca3af);
+    font-size: 11px;
+    line-height: 1.5;
+}
+.alert-warning { border-color: rgba(244,201,93,.25); }
+.alert-warning strong { color: #f4c95d; }
+.alert-danger { border-color: rgba(255,113,137,.25); }
+.alert-danger strong { color: #ff8298; }
+.alert-neutral strong { color: #d4af37; }
+
+@media (max-width: 760px) {
+    .dashboard-insights-grid { grid-template-columns: 1fr; }
+    .insight-alerts-panel { grid-column: auto; }
+    .insight-alert-list { grid-template-columns: 1fr; }
+}
+
+.net-trend-panel { margin-bottom: 17px; }
+.net-trend-canvas-wrap { height: 230px; }
+@media (max-width: 480px) {
+    .net-trend-canvas-wrap { height: 210px; }
+}

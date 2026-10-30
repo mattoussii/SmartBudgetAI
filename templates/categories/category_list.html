@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}My Categories | SmartBudget AI{% endblock %}
+
+{% block content %}
+<section class="category-page">
+    <section class="page-heading category-page-heading">
+        <div>
+            <p class="section-eyebrow">ORGANIZATION</p>
+            <h1>My Categories</h1>
+            <p>Organize your income and expenses with clear spending categories.</p>
+        </div>
+        <a class="button" href="{% url 'category-create' %}">+ Add category</a>
+    </section>
+
+    <section class="category-summary-grid">
+        <article class="category-summary-card">
+            <span class="category-summary-icon" aria-hidden="true">⌘</span>
+            <div>
+                <p class="category-summary-label">TOTAL CATEGORIES</p>
+                <strong>{{ categories|length }}</strong>
+                <span>Across your account</span>
+            </div>
+        </article>
+        <article class="category-summary-card">
+            <span class="category-summary-icon category-income-icon" aria-hidden="true">↗</span>
+            <div>
+                <p class="category-summary-label">INCOME</p>
+                <strong>Money in</strong>
+                <span>Salary, freelance, and other income</span>
+            </div>
+        </article>
+        <article class="category-summary-card">
+            <span class="category-summary-icon category-expense-icon" aria-hidden="true">↘</span>
+            <div>
+                <p class="category-summary-label">EXPENSES</p>
+                <strong>Money out</strong>
+                <span>Food, transport, and other spending</span>
+            </div>
+        </article>
+    </section>
+
+    {% regroup categories by type as category_groups %}
+    {% for group in category_groups %}
+        <section class="category-section-panel">
+            <div class="category-section-heading">
+                <div>
+                    {% if group.grouper == "INCOME" %}
+                        <p class="section-eyebrow">MONEY IN</p>
+                        <h2>Income categories</h2>
+                        <p>Categories used to classify your incoming money.</p>
+                    {% else %}
+                        <p class="section-eyebrow">MONEY OUT</p>
+                        <h2>Expense categories</h2>
+                        <p>Categories used to classify your spending.</p>
+                    {% endif %}
+                </div>
+                {% if group.grouper == "INCOME" %}
+                    <span class="category-type-tag income-tag">↑ Income · {{ group.list|length }}</span>
+                {% else %}
+                    <span class="category-type-tag expense-tag">↓ Expense · {{ group.list|length }}</span>
+                {% endif %}
+            </div>
+
+            <div class="category-card-grid">
+                {% for category in group.list %}
+                    <article class="category-item-card">
+                        {% if category.type == "INCOME" %}
+                            <div class="category-item-icon income-category-icon">↗</div>
+                        {% else %}
+                            <div class="category-item-icon expense-category-icon">↘</div>
+                        {% endif %}
+                        <div class="category-item-content">
+                            <h3>{{ category.name }}</h3>
+                            <p>{{ category.transactions.count }} transaction{{ category.transactions.count|pluralize }}</p>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        </section>
+    {% empty %}
+        <section class="category-first-empty">
+            <h2>Start organizing your finances</h2>
+            <p>Create your first income or expense category to make transaction tracking easier.</p>
+            <a class="button" href="{% url 'category-create' %}">Create your first category</a>
+        </section>
+    {% endfor %}
+</section>
+{% endblock %}

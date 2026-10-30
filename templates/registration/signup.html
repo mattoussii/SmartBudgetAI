@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account | SmartBudget AI{% endblock %}
+
+{% block content %}
+<section class="auth-layout">
+    <aside class="auth-showcase">
+        <a class="auth-mini-brand" href="{% url 'home' %}">SmartBudget <span>AI</span></a>
+        <div class="auth-showcase-content">
+            <p class="section-eyebrow">YOUR MONEY. YOUR STRATEGY.</p>
+            <h1>Build better<br><span>money habits.</span></h1>
+            <p>Bring your income, expenses, and monthly plans together in one clear financial workspace.</p>
+            <div class="auth-feature-list">
+                <div><span class="auth-feature-icon">↗</span><span><strong>Track activity</strong><small>Know where your money goes.</small></span></div>
+                <div><span class="auth-feature-icon">▥</span><span><strong>Plan your spending</strong><small>Set limits and stay in control.</small></span></div>
+                <div><span class="auth-feature-icon">✳</span><span><strong>Think ahead</strong><small>Prepare for smarter financial decisions.</small></span></div>
+            </div>
+        </div>
+        <p class="auth-showcase-footer">SMART FINANCE STARTS WITH A CLEAR PICTURE.</p>
+    </aside>
+
+    <div class="auth-form-side">
+        <div class="auth-card">
+            <p class="section-eyebrow">GET STARTED</p>
+            <h2>Create your account</h2>
+            <p class="auth-subtitle">Start managing your finances with SmartBudget AI.</p>
+
+            {% if form.non_field_errors %}
+                <div class="auth-errors" role="alert">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <form method="post" class="auth-form">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="auth-field">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.help_text %}
+                            <div class="auth-help">{{ field.help_text|safe }}</div>
+                        {% endif %}
+                        {% for error in field.errors %}
+                            <p class="auth-field-error" role="alert">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+
+                <button class="button auth-submit" type="submit">Create account <span aria-hidden="true">→</span></button>
+            </form>
+
+            <p class="auth-switch">Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+            <a class="auth-back-link" href="{% url 'home' %}">← Back to homepage</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

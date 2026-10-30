@@ -1,0 +1,219 @@
+{% extends "base.html" %}
+
+{% block title %}Transactions | SmartBudget AI{% endblock %}
+
+{% block content %}
+<section class="transactions-page">
+    <section class="page-heading transactions-page-heading">
+        <div>
+            <p class="section-eyebrow">FINANCIAL ACTIVITY</p>
+            <h1>My Transactions</h1>
+            <p>Track, organize, and review your income and expenses.</p>
+        </div>
+        <a class="button" href="{% url 'transaction-create' %}">
+            <span aria-hidden="true">＋</span> Add transaction
+        </a>
+    </section>
+
+    <section class="transaction-summary-grid" aria-label="Transaction summary">
+        <article class="transaction-summary-card">
+            <span class="transaction-summary-icon">▤</span>
+            <div>
+                <p class="transaction-summary-label">MATCHING RECORDS</p>
+                <strong>{{ filtered_count }}</strong>
+                <span>{% if has_filters %}Transactions matching your filters{% else %}All recorded transactions{% endif %}</span>
+            </div>
+        </article>
+        <article class="transaction-summary-card">
+            <span class="transaction-summary-icon income-summary-icon">↗</span>
+            <div>
+                <p class="transaction-summary-label">TOTAL INCOME</p>
+                <strong class="summary-income">{{ total_income|floatformat:3 }} <small>TND</small></strong>
+                <span>For the current result set</span>
+            </div>
+        </article>
+        <article class="transaction-summary-card">
+            <span class="transaction-summary-icon expense-summary-icon">↘</span>
+            <div>
+                <p class="transaction-summary-label">TOTAL EXPENSES</p>
+                <strong class="summary-expense">{{ total_expenses|floatformat:3 }} <small>TND</small></strong>
+                <span>For the current result set</span>
+            </div>
+        </article>
+        <article class="transaction-summary-card">
+            <span class="transaction-summary-icon net-summary-icon">⇄</span>
+            <div>
+                <p class="transaction-summary-label">NET TOTAL</p>
+                <strong class="{% if net_total < 0 %}summary-expense{% else %}summary-income{% endif %}">
+                    {{ net_total|floatformat:3 }} <small>TND</small>
+                </strong>
+                <span>Income minus expenses</span>
+            </div>
+        </article>
+    </section>
+
+    <section class="transaction-filter-panel">
+        <div class="transaction-filter-heading">
+            <div>
+                <p class="section-eyebrow">FIND A RECORD</p>
+                <h2>Search and filters</h2>
+            </div>
+            {% if has_filters %}
+                <a class="transaction-clear-link" href="{% url 'transaction-list' %}">Clear all</a>
+            {% endif %}
+        </div>
+
+        <form method="get" class="transaction-filter-form">
+            <div class="transaction-search-field">
+                <label for="transaction-search">Search</label>
+                <input id="transaction-search" type="search" name="q"
+                       value="{{ search_query }}" placeholder="Search description or category...">
+            </div>
+
+            <div>
+                <label for="transaction-type">Type</label>
+                <select id="transaction-type" name="type">
+                    <option value="">All types</option>
+                    <option value="INCOME" {% if selected_type == "INCOME" %}selected{% endif %}>Income</option>
+                    <option value="EXPENSE" {% if selected_type == "EXPENSE" %}selected{% endif %}>Expense</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="transaction-category">Category</label>
+                <select id="transaction-category" name="category">
+                    <option value="">All categories</option>
+                    {% for category in categories %}
+                        <option value="{{ category.pk }}" {% if selected_category == category.pk|stringformat:"s" %}selected{% endif %}>
+                            {{ category.name }} ({{ category.get_type_display }})
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label for="transaction-date-from">From</label>
+                <input id="transaction-date-from" type="date" name="date_from" value="{{ date_from }}">
+            </div>
+
+            <div>
+                <label for="transaction-date-to">To</label>
+                <input id="transaction-date-to" type="date" name="date_to" value="{{ date_to }}">
+            </div>
+
+            <div class="transaction-filter-actions">
+                <button class="button" type="submit">Apply filters</button>
+            </div>
+        </form>
+        {% if date_range_error %}
+            <p class="transaction-filter-error" role="alert">{{ date_range_error }}</p>
+        {% endif %}
+    </section>
+
+    <section class="transaction-history-panel">
+        <div class="transaction-history-heading">
+            <div>
+                <p class="section-eyebrow">YOUR RECORDS</p>
+                <h2>Transaction history</h2>
+                <p>
+                    Showing {{ page_obj.start_index|default:0 }}–{{ page_obj.end_index|default:0 }}
+                    of {{ filtered_count }} transaction{{ filtered_count|pluralize }}
+                </p>
+            </div>
+            <span class="transaction-count-pill">{{ filtered_count }} record{{ filtered_count|pluralize }}</span>
+        </div>
+
+        <div class="transaction-table-wrap">
+            <table class="transaction-modern-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Transaction</th>
+                        <th>Category</th>
+                        <th>Description</th>
+                        <th class="amount-column">Amount</th>
+                        <th class="action-column">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for transaction in transactions %}
+                        <tr>
+                            <td class="transaction-date-cell">
+                                <strong>{{ transaction.date|date:"d M Y" }}</strong>
+                            </td>
+                            <td>
+                                {% if transaction.type == "INCOME" %}
+                                    <span class="transaction-type-pill income-pill">↑ Income</span>
+                                {% else %}
+                                    <span class="transaction-type-pill expense-pill">↓ Expense</span>
+                                {% endif %}
+                            </td>
+                            <td><span class="transaction-category-name">{{ transaction.category.name }}</span></td>
+                            <td class="transaction-description-cell">
+                                {% if transaction.description %}
+                                    {{ transaction.description }}
+                                {% else %}
+                                    <span class="transaction-muted">No description</span>
+                                {% endif %}
+                            </td>
+                            <td class="amount-column">
+                                <strong class="{% if transaction.type == 'INCOME' %}summary-income{% else %}summary-expense{% endif %}">
+                                    {% if transaction.type == "INCOME" %}+{% else %}−{% endif %}{{ transaction.amount|floatformat:3 }}
+                                    <small>TND</small>
+                                </strong>
+                            </td>
+                            <td class="action-column">
+                                <a class="transaction-delete-link"
+                                   href="{% url 'transaction-delete' transaction.pk %}"
+                                   aria-label="Review deletion of transaction {{ transaction.pk }}">
+                                    Delete
+                                </a>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="6">
+                                <div class="transaction-empty-state">
+                                    <span class="transaction-empty-icon">▤</span>
+                                    <h3>{% if has_filters %}No matching transactions{% else %}No transactions yet{% endif %}</h3>
+                                    <p>
+                                        {% if has_filters %}
+                                            Try changing your search or filters.
+                                        {% else %}
+                                            Your financial activity will appear here after you add your first transaction.
+                                        {% endif %}
+                                    </p>
+                                    {% if has_filters %}
+                                        <a class="button button-secondary" href="{% url 'transaction-list' %}">Clear filters</a>
+                                    {% else %}
+                                        <a class="button" href="{% url 'transaction-create' %}">＋ Add your first transaction</a>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if page_obj.paginator.num_pages > 1 %}
+            <nav class="transaction-pagination" aria-label="Transaction pages">
+                <span class="pagination-caption">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+                <div class="pagination-controls">
+                    {% if page_obj.has_previous %}
+                        <a href="?{% if query_params %}{{ query_params }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">← Previous</a>
+                    {% else %}
+                        <span class="pagination-disabled">← Previous</span>
+                    {% endif %}
+
+                    {% if page_obj.has_next %}
+                        <a href="?{% if query_params %}{{ query_params }}&amp;{% endif %}page={{ page_obj.next_page_number }}">Next →</a>
+                    {% else %}
+                        <span class="pagination-disabled">Next →</span>
+                    {% endif %}
+                </div>
+            </nav>
+        {% endif %}
+    </section>
+</section>
+{% endblock %}

@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}My Budgets | SmartBudget AI{% endblock %}
+
+{% block content %}
+<section class="budget-page">
+    <section class="page-heading budget-page-heading">
+        <div>
+            <p class="section-eyebrow">SPENDING CONTROL</p>
+            <h1>My Budgets</h1>
+            <p>Set limits, follow your spending, and stay in control of your monthly expenses.</p>
+        </div>
+        <a class="button" href="{% url 'budget-create' %}">+ Add budget</a>
+    </section>
+
+    <section class="budget-summary-grid" aria-label="Budget summary">
+        <article class="budget-summary-card">
+            <span class="budget-summary-icon" aria-hidden="true">▥</span>
+            <div>
+                <p class="budget-summary-label">BUDGETS TRACKED</p>
+                <strong>{{ budgets|length }}</strong>
+                <span>Monthly category limits</span>
+            </div>
+        </article>
+        <article class="budget-summary-card">
+            <span class="budget-summary-icon" aria-hidden="true">◷</span>
+            <div>
+                <p class="budget-summary-label">MONITORING</p>
+                <strong>Monthly</strong>
+                <span>Spending compared with each limit</span>
+            </div>
+        </article>
+    </section>
+
+    <section class="budget-list-panel">
+        <div class="budget-list-heading">
+            <div>
+                <p class="section-eyebrow">YOUR PLAN</p>
+                <h2>Budget overview</h2>
+                <p>Review how much you have spent and how much remains for each category.</p>
+            </div>
+            <span class="budget-count">{{ budgets|length }} budget{{ budgets|length|pluralize }}</span>
+        </div>
+
+        {% if budgets %}
+            <div class="budget-card-list">
+                {% for budget in budgets %}
+                    <article class="budget-item-card budget-item-{{ budget.alert_status }}">
+                        <div class="budget-item-top">
+                            <div class="budget-category-block">
+                                <span class="budget-category-icon" aria-hidden="true">◈</span>
+                                <div>
+                                    <h3>{{ budget.category.name }}</h3>
+                                    <p>{{ budget.month|date:"F Y" }}</p>
+                                </div>
+                            </div>
+                            {% if budget.alert_status == "exceeded" %}
+                                <span class="budget-status-pill status-over">{{ budget.alert_message }}</span>
+                            {% elif budget.alert_status == "warning" %}
+                                <span class="budget-status-pill status-warning">{{ budget.alert_message }}</span>
+                            {% else %}
+                                <span class="budget-status-pill status-ok">{{ budget.alert_message }}</span>
+                            {% endif %}
+                        </div>
+
+                        <div class="budget-amount-grid">
+                            <div>
+                                <span class="budget-amount-label">SPENT</span>
+                                <strong class="budget-spent-value">{{ budget.spent|floatformat:3 }} <small>TND</small></strong>
+                            </div>
+                            <div>
+                                <span class="budget-amount-label">BUDGET LIMIT</span>
+                                <strong>{{ budget.limit_amount|floatformat:3 }} <small>TND</small></strong>
+                            </div>
+                            <div>
+                                <span class="budget-amount-label">REMAINING</span>
+                                <strong class="{% if budget.remaining < 0 %}budget-negative{% else %}budget-positive{% endif %}">
+                                    {{ budget.remaining|floatformat:3 }} <small>TND</small>
+                                </strong>
+                            </div>
+                        </div>
+
+                        <div class="budget-progress-header">
+                            <span>Budget usage</span>
+                            <strong>{{ budget.progress|floatformat:1 }}%</strong>
+                        </div>
+                        <div class="budget-progress-track" role="progressbar"
+                             aria-label="{{ budget.category.name }} budget usage"
+                             aria-valuemin="0" aria-valuemax="100"
+                             aria-valuenow="{{ budget.progress|floatformat:0 }}">
+                            {% if budget.alert_status == "exceeded" %}
+                                <span class="budget-progress-fill progress-over" style="width: {{ budget.progress }}%;"></span>
+                            {% elif budget.alert_status == "warning" %}
+                                <span class="budget-progress-fill progress-warning" style="width: {{ budget.progress }}%;"></span>
+                            {% else %}
+                                <span class="budget-progress-fill progress-ok" style="width: {{ budget.progress }}%;"></span>
+                            {% endif %}
+                        </div>
+                        {% if budget.remaining < 0 %}
+                            <p class="budget-item-note budget-note-danger">This category is over its budget limit.</p>
+                        {% elif budget.alert_status == "warning" %}
+                            <p class="budget-item-note budget-note-warning">You have used at least 80% of this budget.</p>
+                        {% else %}
+                            <p class="budget-item-note">You still have {{ budget.remaining|floatformat:3 }} TND available.</p>
+                        {% endif %}
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="budget-empty-state">
+                <span class="budget-empty-icon" aria-hidden="true">▥</span>
+                <h3>No budgets yet</h3>
+                <p>Create a monthly budget for an expense category to start monitoring your spending.</p>
+                <a class="button" href="{% url 'budget-create' %}">Create your first budget</a>
+            </div>
+        {% endif %}
+    </section>
+</section>
+{% endblock %}
