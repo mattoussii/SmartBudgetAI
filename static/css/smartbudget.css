@@ -22,3 +22,11 @@
 @import url('pages/financial-insights.css');
 @import url('pages/budgets.css');
 @import url('pages/categories.css');
+@import url('components/animations.css');
+@import url('pages/dashboard-enhanced.css');
+@import url('pages/dashboard-shortcuts.css');
+@import url('components/animated-background.css');
+@import url('components/universal-enhancements.css');
+@import url('components/compatibility-fixes.css');
+@import url('components/icons.css');
+@import url('pages/dashboard-compact.css');

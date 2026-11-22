@@ -58,9 +58,17 @@
                 <p class="section-eyebrow">FIND A RECORD</p>
                 <h2>Search and filters</h2>
             </div>
-            {% if has_filters %}
-                <a class="transaction-clear-link" href="{% url 'transaction-list' %}">Clear all</a>
-            {% endif %}
+            <div style="display: flex; gap: 12px; align-items: center;">
+                <a href="{% url 'export-transactions-csv' %}?{{ query_params }}" class="button button-outline" style="font-size: 13px;">
+                    {% include 'icons/download.svg' %} Export CSV
+                </a>
+                <a href="{% url 'export-transactions-excel' %}?{{ query_params }}" class="button button-outline" style="font-size: 13px;">
+                    {% include 'icons/download.svg' %} Export Excel
+                </a>
+                {% if has_filters %}
+                    <a class="transaction-clear-link" href="{% url 'transaction-list' %}">Clear all</a>
+                {% endif %}
+            </div>
         </div>
 
         <form method="get" class="transaction-filter-form">
@@ -163,6 +171,11 @@
                                 </strong>
                             </td>
                             <td class="action-column">
+                                <a class="transaction-edit-link"
+                                   href="{% url 'transaction-edit' transaction.pk %}"
+                                   aria-label="Edit transaction {{ transaction.pk }}">
+                                    Edit
+                                </a>
                                 <a class="transaction-delete-link"
                                    href="{% url 'transaction-delete' transaction.pk %}"
                                    aria-label="Review deletion of transaction {{ transaction.pk }}">

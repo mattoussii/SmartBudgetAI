@@ -23,10 +23,11 @@
             <p>There is no financial account associated with your user. Create or initialize an Account before using the financial dashboard.</p>
         </section>
     {% else %}
+        {% include "forecasting/components/snapshot.html" %}
         <section class="financial-stat-grid" aria-label="Financial summary">
             <article class="financial-stat-card balance-stat">
                 <div class="stat-topline">
-                    <span class="stat-icon">◈</span>
+                    <span class="stat-icon icon"><i class="icon-md text-gold">{% include 'icons/wallet.svg' %}</i></span>
                     <span class="stat-caption">CURRENT BALANCE</span>
                 </div>
                 <p class="stat-value">{{ current_balance|floatformat:3 }} <small>{{ account.currency }}</small></p>
@@ -35,7 +36,7 @@
 
             <article class="financial-stat-card income-stat">
                 <div class="stat-topline">
-                    <span class="stat-icon">↗</span>
+                    <span class="stat-icon icon icon-md text-green">{% include 'icons/arrow-up.svg' %}</span>
                     <span class="stat-caption">INCOME THIS MONTH</span>
                 </div>
                 <p class="stat-value">{{ monthly_income|floatformat:3 }} <small>{{ account.currency }}</small></p>
@@ -44,7 +45,7 @@
 
             <article class="financial-stat-card expense-stat">
                 <div class="stat-topline">
-                    <span class="stat-icon">↘</span>
+                    <span class="stat-icon icon icon-md text-red">{% include 'icons/arrow-down.svg' %}</span>
                     <span class="stat-caption">EXPENSES THIS MONTH</span>
                 </div>
                 <p class="stat-value">{{ monthly_expenses|floatformat:3 }} <small>{{ account.currency }}</small></p>
@@ -53,7 +54,7 @@
 
             <article class="financial-stat-card net-stat">
                 <div class="stat-topline">
-                    <span class="stat-icon">⌁</span>
+                    <span class="stat-icon icon icon-md text-gold">{% include 'icons/net-flow.svg' %}</span>
                     <span class="stat-caption">MONTHLY NET</span>
                 </div>
                 <p class="stat-value {% if monthly_net < 0 %}negative-value{% else %}positive-value{% endif %}">{{ monthly_net|floatformat:3 }} <small>{{ account.currency }}</small></p>
@@ -316,9 +317,10 @@
         </section>
 
         <section class="dashboard-shortcuts">
-            <a href="{% url 'transaction-list' %}" class="shortcut-card"><span>↗</span><div><strong>Transactions</strong><small>Review your financial activity</small></div><b>→</b></a>
-            <a href="{% url 'category-list' %}" class="shortcut-card"><span>⌘</span><div><strong>Categories</strong><small>Organize your transactions</small></div><b>→</b></a>
-            <a href="{% url 'budget-list' %}" class="shortcut-card"><span>▥</span><div><strong>Budgets</strong><small>Manage monthly spending limits</small></div><b>→</b></a>
+            <a href="{% url 'transaction-list' %}" class="shortcut-card"><span class="icon icon-md text-gold">{% include 'icons/chart.svg' %}</span><div><strong>Transactions</strong><small>Review your financial activity</small></div><b>→</b></a>
+            <a href="{% url 'category-list' %}" class="shortcut-card"><span class="icon icon-md text-gold">{% include 'icons/wallet.svg' %}</span><div><strong>Categories</strong><small>Organize your transactions</small></div><b>→</b></a>
+            <a href="{% url 'budget-list' %}" class="shortcut-card"><span class="icon icon-md text-gold">{% include 'icons/budget.svg' %}</span><div><strong>Budgets</strong><small>Manage monthly spending limits</small></div><b>→</b></a>
+            <a href="{% url 'forecast-dashboard' %}" class="shortcut-card"><span class="icon icon-md text-gold">{% include 'icons/robot.svg' %}</span><div><strong>AI Forecasts</strong><small>Predict future income and expenses</small></div><b>→</b></a>
         </section>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -508,7 +510,7 @@
         <a href="{% url 'signup' %}" class="card dashboard-card"><div class="dashboard-card-top"><span class="dashboard-icon">↗</span><span class="dashboard-label">Your activity</span></div><h2>Transactions</h2><p>Keep track of money coming in and going out.</p><span class="dashboard-card-link">Get started →</span></a>
         <a href="{% url 'signup' %}" class="card dashboard-card"><div class="dashboard-card-top"><span class="dashboard-icon">⌘</span><span class="dashboard-label">Organization</span></div><h2>Categories</h2><p>Organize your income and expenses your way.</p><span class="dashboard-card-link">Get started →</span></a>
         <a href="{% url 'signup' %}" class="card dashboard-card"><div class="dashboard-card-top"><span class="dashboard-icon">▥</span><span class="dashboard-label">Spending control</span></div><h2>Budgets</h2><p>Set monthly limits and monitor your spending.</p><span class="dashboard-card-link">Get started →</span></a>
-        <section class="card dashboard-card"><div class="dashboard-card-top"><span class="dashboard-icon">✳</span><span class="dashboard-label">Intelligence</span></div><h2>AI Forecasts</h2><p>Discover future income and expense predictions.</p><span class="badge badge-warning">Coming soon</span></section>
+        <a href="{% url 'signup' %}" class="card dashboard-card"><div class="dashboard-card-top"><span class="dashboard-icon">🤖</span><span class="dashboard-label">Intelligence</span></div><h2>AI Forecasts</h2><p>Discover future income and expense predictions.</p><span class="dashboard-card-link">Get started →</span></a>
     </section>
 {% endif %}
 {% endblock %}

@@ -19,6 +19,14 @@ from .forms import (
 )
 from .models import Account, Transaction, Category, Budget
 
+# Import export views
+from .views_export import (
+    export_transactions_csv,
+    export_transactions_excel,
+    export_budgets_csv,
+    export_forecasts_csv,
+)
+
 
 ZERO = Decimal("0.000")
 
@@ -198,6 +206,32 @@ def home(request):
 
             expense_category_labels = [item["category__name"] for item in category_totals]
             expense_category_values = [float(item["total"] or ZERO) for item in category_totals]
+
+            # Latest AI forecast snapshot for the dashboard strip (next month outlook).
+            from core.models import Forecast
+
+            latest_income_forecast = Forecast.objects.filter(
+                account=account,
+                target_type=Forecast.TargetType.INCOME,
+                status=Forecast.Status.GENERATED,
+            ).order_by("-generated_at").first()
+
+            latest_expense_forecast = Forecast.objects.filter(
+                account=account,
+                target_type=Forecast.TargetType.EXPENSE,
+                status=Forecast.Status.GENERATED,
+            ).order_by("-generated_at").first()
+
+            forecast_income = None
+            forecast_expenses = None
+            forecast_net = None
+            forecast_period_label = None
+
+            if latest_income_forecast and latest_expense_forecast:
+                forecast_income = latest_income_forecast.predicted_amount or ZERO
+                forecast_expenses = latest_expense_forecast.predicted_amount or ZERO
+                forecast_net = forecast_income - forecast_expenses
+                forecast_period_label = latest_income_forecast.period_start.strftime("%B %Y")
 
             context.update({
                 "account": account,
@@ -392,6 +426,36 @@ def transaction_create(request):
         request,
         "transactions/transaction_form.html",
         {"form": form},
+    )
+
+
+@login_required
+def transaction_edit(request, pk):
+    """Edit an existing transaction."""
+    account = get_object_or_404(Account, user=request.user)
+    transaction = get_object_or_404(
+        Transaction,
+        pk=pk,
+        account=account,
+    )
+
+    if request.method == "POST":
+        form = TransactionForm(request.POST, instance=transaction, user=request.user)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Transaction updated successfully.")
+            return redirect("transaction-list")
+    else:
+        form = TransactionForm(instance=transaction, user=request.user)
+
+    return render(
+        request,
+        "transactions/transaction_form.html",
+        {
+            "form": form,
+            "transaction": transaction,
+            "is_edit": True,
+        },
     )
 
 

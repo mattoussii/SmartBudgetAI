@@ -8,12 +8,15 @@
 
     <title>{% block title %}SmartBudget AI{% endblock %}</title>
 
-    <link rel="stylesheet" href="{% static 'css/smartbudget.css' %}">
+    <link rel="stylesheet" href="{% static 'css/smartbudget.css' %}?v=20261109f">
     {% block extra_css %}{% endblock %}
     {% block extra_head %}{% endblock %}
 </head>
 
 <body>
+<!-- Animated Coins Background -->
+<div class="coins-background" id="coinsBackground"></div>
+
 <header class="navbar">
     <a class="brand" href="{% url 'home' %}" aria-label="SmartBudget AI home">
         SmartBudget <span>AI</span>
@@ -47,6 +50,13 @@
                 class="nav-link{% if request.resolver_match.url_name == 'budget-list' or request.resolver_match.url_name == 'budget-create' %} active{% endif %}"
                 {% if request.resolver_match.url_name == 'budget-list' or request.resolver_match.url_name == 'budget-create' %}aria-current="page"{% endif %}>
                 Budgets
+            </a>
+
+            <a
+                href="{% url 'forecast-dashboard' %}"
+                class="nav-link{% if request.resolver_match.url_name == 'forecast-dashboard' or request.resolver_match.url_name == 'forecast-generate' %} active{% endif %}"
+                {% if request.resolver_match.url_name == 'forecast-dashboard' or request.resolver_match.url_name == 'forecast-generate' %}aria-current="page"{% endif %}>
+                <span class="icon icon-sm text-gold">{% include 'icons/robot.svg' %}</span> AI Forecasts
             </a>
 
             <span class="nav-user" title="{{ user.username }}">
@@ -98,6 +108,100 @@
     SmartBudget AI © 2026 — <span>Intelligent Personal Finance</span>
 </footer>
 
-{% block extra_scripts %}{% endblock %}
+<!-- Animated Coins JavaScript -->
+<script>
+(function() {
+    const coinsContainer = document.getElementById('coinsBackground');
+    if (!coinsContainer) return;
+
+    const coinTypes = ['gold', 'dollar', 'money', 'gem'];
+    const sizes = ['small', 'medium', 'large', 'xlarge'];
+    const speeds = ['slow', 'medium-speed', 'fast'];
+    const animations = ['float-coin', 'float-coin-slow', 'float-coin-zigzag'];
+
+    function createCoin() {
+        const coin = document.createElement('div');
+        coin.className = 'coin';
+
+        // Random type
+        const type = coinTypes[Math.floor(Math.random() * coinTypes.length)];
+        coin.classList.add(type);
+
+        // Random size
+        const size = sizes[Math.floor(Math.random() * sizes.length)];
+        coin.classList.add(size);
+
+        // Random speed
+        const speed = speeds[Math.floor(Math.random() * speeds.length)];
+        coin.classList.add(speed);
+
+        // Random glow (50% chance - more glowing coins)
+        if (Math.random() > 0.5) {
+            coin.classList.add('glowing');
+        }
+
+        // Random spinning (50% chance)
+        if (Math.random() > 0.5) {
+            coin.classList.add('spinning');
+        }
+
+        // Random position
+        coin.style.left = Math.random() * 100 + '%';
+
+        // Random drift amount
+        const drift = (Math.random() - 0.5) * 200;
+        coin.style.setProperty('--drift', drift + 'px');
+
+        // Random animation
+        const animation = animations[Math.floor(Math.random() * animations.length)];
+        coin.style.animationName = animation;
+
+        // Random delay
+        coin.style.animationDelay = Math.random() * 5 + 's';
+
+        // Duration based on speed
+        let duration;
+        switch(speed) {
+            case 'slow': duration = 20; break;
+            case 'medium-speed': duration = 15; break;
+            case 'fast': duration = 10; break;
+        }
+        coin.style.animationDuration = duration + 's';
+
+        coinsContainer.appendChild(coin);
+
+        // Remove coin after animation
+        setTimeout(() => {
+            coin.remove();
+        }, duration * 1000 + 5000);
+    }
+
+    // Create initial coins - MORE COINS
+    for (let i = 0; i < 25; i++) {
+        setTimeout(() => createCoin(), i * 500);
+    }
+
+    // Continuously create new coins - FASTER SPAWN RATE
+    setInterval(createCoin, 2000);
+
+    // Add sparkle particles - MORE FREQUENTLY
+    function createSparkle() {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'money-particle';
+        const sparkleTypes = ['✨', '⭐', '💫', '🌟'];
+        sparkle.textContent = sparkleTypes[Math.floor(Math.random() * sparkleTypes.length)];
+        sparkle.style.left = Math.random() * 100 + '%';
+        sparkle.style.bottom = '0';
+        sparkle.style.animationDelay = Math.random() * 2 + 's';
+        coinsContainer.appendChild(sparkle);
+
+        setTimeout(() => sparkle.remove(), 8000);
+    }
+
+    setInterval(createSparkle, 2500);
+})();
+</script>
+
+{% block extra_js %}{% endblock %}
 </body>
 </html>
