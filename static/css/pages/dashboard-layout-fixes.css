@@ -95,7 +95,7 @@
 .hero-visual-caption {
     position: static;
     margin: 0;
-    color: var(--text-muted, #858b9b);
+    color:  #858b9b;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -116,10 +116,10 @@
     margin: 10px -1px -1px;
     padding: 18px 30px;
     border-top: 1px solid rgba(255, 255, 255, 0.06);
-    color: var(--text-muted, #858b9b);
+    color:  #858b9b;
     font-size: 9px;
     font-weight: 800;
-    letter-spacing: 1.5px;
+    letter-spacing: 2px;
     text-transform: uppercase;
 }
 
@@ -172,10 +172,10 @@ a.dashboard-card {
 }
 
 .dashboard-label {
-    color: var(--text-muted, #858b9b);
+    color:  #858b9b;
     font-size: 9px;
     font-weight: 800;
-    letter-spacing: 1.2px;
+    letter-spacing: 1px;
     text-align: right;
     text-transform: uppercase;
 }
@@ -186,7 +186,7 @@ a.dashboard-card {
 }
 
 .dashboard-card p {
-    color: var(--text-muted, #a0a6b5);
+    color: #a0a6b5;
     font-size: 14px;
     line-height: 1.8;
 }

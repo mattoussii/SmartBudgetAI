@@ -15,7 +15,7 @@
 @import url('pages/dashboard-final-overrides.css');
 @import url('pages/transactions.css');
 @import url('pages/form-enhancements.css');
-@import url('pages/authentication.css');
+@import url('pages/authentication.css?v=20261124f');
 @import url('components/navigation-overrides.css');
 @import url('pages/dashboard.css');
 @import url('pages/charts.css');

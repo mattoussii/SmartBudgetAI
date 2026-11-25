@@ -1,12 +1,19 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Dashboard | SmartBudget AI{% endblock %}
 
+{% block extra_css %}
+    {% if user.is_authenticated %}
+        <link rel="stylesheet" href="{% static 'css/pages/account-dashboard.css' %}?v=2">
+    {% endif %}
+{% endblock %}
+
 {% block content %}
 {% if user.is_authenticated %}
+<div class="account-dashboard">
     <section class="dashboard-welcome">
         <div>
-            <p class="section-eyebrow">PERSONAL FINANCE OVERVIEW</p>
             <h1>Welcome back, <span>{{ user.username }}</span></h1>
             <p>Your financial snapshot for {{ month_label }}.</p>
         </div>
@@ -23,53 +30,68 @@
             <p>There is no financial account associated with your user. Create or initialize an Account before using the financial dashboard.</p>
         </section>
     {% else %}
-        {% include "forecasting/components/snapshot.html" %}
         <section class="financial-stat-grid" aria-label="Financial summary">
-            <article class="financial-stat-card balance-stat">
-                <div class="stat-topline">
-                    <span class="stat-icon icon"><i class="icon-md text-gold">{% include 'icons/wallet.svg' %}</i></span>
-                    <span class="stat-caption">CURRENT BALANCE</span>
-                </div>
-                <p class="stat-value">{{ current_balance|floatformat:3 }} <small>{{ account.currency }}</small></p>
-                <p class="stat-footnote">Opening balance plus recorded activity</p>
-            </article>
-
-            <article class="financial-stat-card income-stat">
-                <div class="stat-topline">
-                    <span class="stat-icon icon icon-md text-green">{% include 'icons/arrow-up.svg' %}</span>
-                    <span class="stat-caption">INCOME THIS MONTH</span>
-                </div>
-                <p class="stat-value">{{ monthly_income|floatformat:3 }} <small>{{ account.currency }}</small></p>
-                <p class="stat-footnote">Money received in {{ month_label }}</p>
-            </article>
-
-            <article class="financial-stat-card expense-stat">
-                <div class="stat-topline">
-                    <span class="stat-icon icon icon-md text-red">{% include 'icons/arrow-down.svg' %}</span>
-                    <span class="stat-caption">EXPENSES THIS MONTH</span>
-                </div>
-                <p class="stat-value">{{ monthly_expenses|floatformat:3 }} <small>{{ account.currency }}</small></p>
-                <p class="stat-footnote">Money spent in {{ month_label }}</p>
-            </article>
-
-            <article class="financial-stat-card net-stat">
-                <div class="stat-topline">
-                    <span class="stat-icon icon icon-md text-gold">{% include 'icons/net-flow.svg' %}</span>
-                    <span class="stat-caption">MONTHLY NET</span>
-                </div>
-                <p class="stat-value {% if monthly_net < 0 %}negative-value{% else %}positive-value{% endif %}">{{ monthly_net|floatformat:3 }} <small>{{ account.currency }}</small></p>
-                <p class="stat-footnote">Income minus expenses this month</p>
-            </article>
+            {% include 'components/summary_card.html' with icon='icons/current balance.png' label='Current balance' value=current_balance|floatformat:3 currency=account.currency  only %}
+            {% include 'components/summary_card.html' with icon='icons/income.png' label='Income this month' value=monthly_income|floatformat:3 currency=account.currency tone="positive" only %}
+            {% include 'components/summary_card.html' with icon='icons/expenses.png' label='Expenses this month' value=monthly_expenses|floatformat:3 currency=account.currency tone="negative" only %}
+            {% include 'components/summary_card.html' with icon='icons/monthly net.png' label='Monthly net' value=monthly_net|floatformat:3 currency=account.currency signed_amount=monthly_net only %}
         </section>
 
-        <section class="dashboard-main-grid">
-            <article class="dashboard-panel cashflow-panel">
+        <section class="dashboard-panel insight-panel insight-alerts-panel sb-card">
+            <img class="dashboard-card-art" src="{% static 'icons/cards_background/Financial alerts.png' %}" alt="">
+            <img class="dashboard-card-art dashboard-card-art-right" src="{% static 'icons/cards_background/Financial alerts.png' %}" alt="">
+            <div class="dashboard-panel-heading">
+                <div>
+                    <h2>Financial alerts</h2>
+                    <p class="panel-subtitle">Conditions based on your current records</p>
+                </div>
+            </div>
+
+            <div class="insight-alert-list">
+                {% if monthly_net < 0 %}
+                    <div class="insight-alert alert-warning">
+                        <strong>Negative monthly cash flow</strong>
+                        <span>Expenses currently exceed income by {{ monthly_deficit|floatformat:3 }} {{ account.currency }}.</span>
+                    </div>
+                {% endif %}
+
+                {% for item in budget_items %}
+                    {% if item.status == "exceeded" %}
+                        <div class="insight-alert alert-danger">
+                            <strong>{{ item.category }} budget exceeded</strong>
+                            <span>Recorded spending is {{ item.usage|floatformat:1 }}% of its limit.</span>
+                        </div>
+                    {% elif item.status == "warning" %}
+                        <div class="insight-alert alert-warning">
+                            <strong>{{ item.category }} budget nearing limit</strong>
+                            <span>Recorded spending is {{ item.usage|floatformat:1 }}% of its limit.</span>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+
+                {% if monthly_net >= 0 and not has_budget_alerts %}
+                    <div class="insight-alert alert-neutral">
+                        <strong>No budget warnings</strong>
+                        <span>
+                            {% if has_budgets %}
+                                All tracked category budgets are below the warning threshold.
+                            {% else %}
+                                Create a monthly budget to monitor category limits here.
+                            {% endif %}
+                        </span>
+                    </div>
+                {% endif %}
+            </div>
+        </section>
+
+        <h2 class="dashboard-group-title" id="monthly-summary-title">This month</h2>
+        <section class="dashboard-main-grid" aria-labelledby="monthly-summary-title">
+            <article class="dashboard-panel cashflow-panel sb-card">
+                <img class="dashboard-card-art" src="{% static 'icons/cards_background/Monthly overview.png' %}" alt="">
                 <div class="dashboard-panel-heading">
                     <div>
-                        <p class="section-eyebrow">CASH FLOW</p>
                         <h2>Monthly overview</h2>
                     </div>
-                    <span class="panel-period">{{ month_label }}</span>
                 </div>
 
                 {% if monthly_income == 0 and monthly_expenses == 0 %}
@@ -87,20 +109,15 @@
                         <div class="cashflow-label"><span>Expenses</span><strong class="negative-value">{{ monthly_expenses|floatformat:3 }} {{ account.currency }}</strong></div>
                         <div class="cashflow-track"><span class="cashflow-fill expense-fill" style="width: {{ expense_bar }}%"></span></div>
                     </div>
-                    <div class="cashflow-summary">
-                        <span>Net cash flow</span>
-                        <strong class="{% if monthly_net < 0 %}negative-value{% else %}positive-value{% endif %}">{{ monthly_net|floatformat:3 }} {{ account.currency }}</strong>
-                    </div>
                 {% endif %}
             </article>
 
-            <article class="dashboard-panel budget-summary-panel">
+            <article class="dashboard-panel budget-summary-panel sb-card">
+                <img class="dashboard-card-art" src="{% static 'icons/cards_background/budget usage.png' %}" alt="">
                 <div class="dashboard-panel-heading">
                     <div>
-                        <p class="section-eyebrow">SPENDING CONTROL</p>
                         <h2>Budget usage</h2>
                     </div>
-                    <a class="text-link" href="{% url 'budget-list' %}">View all →</a>
                 </div>
 
                 {% if has_budgets %}
@@ -129,12 +146,11 @@
             </article>
         </section>
 
-
-        <section class="dashboard-chart-grid">
-            <article class="dashboard-panel chart-panel">
+        <section class="dashboard-chart-grid" aria-label="Six-month trends">
+            <article class="dashboard-panel chart-panel comparison-panel sb-card">
+                <img class="dashboard-card-art" src="{% static 'icons/cards_background/Income vs expenses.png' %}" alt="">
                 <div class="dashboard-panel-heading">
                     <div>
-                        <p class="section-eyebrow">FINANCIAL TRENDS</p>
                         <h2>Income vs expenses</h2>
                         <p class="panel-subtitle">Monthly comparison over the last six months</p>
                     </div>
@@ -144,10 +160,26 @@
                 </div>
             </article>
 
-            <article class="dashboard-panel chart-panel">
+            <article class="dashboard-panel chart-panel net-trend-panel sb-card">
+                <img class="dashboard-card-art" src="{% static 'icons/cards_background/Monthly net cash flow.png' %}" alt="">
                 <div class="dashboard-panel-heading">
                     <div>
-                        <p class="section-eyebrow">WHERE MONEY GOES</p>
+                        <h2>Monthly net cash flow</h2>
+                        <p class="panel-subtitle">Income minus expenses for each of the last six months</p>
+                    </div>
+                </div>
+                <div class="chart-canvas-wrap net-trend-canvas-wrap">
+                    <canvas id="netCashflowChart" role="img" aria-label="Line chart showing monthly net cash flow over the last six months"></canvas>
+                </div>
+            </article>
+        </section>
+
+        <h2 class="dashboard-group-title" id="insights-title">Spending and savings</h2>
+        <section class="dashboard-insights-grid" aria-labelledby="insights-title">
+            <article class="dashboard-panel chart-panel expense-breakdown-panel sb-card">
+                <img class="dashboard-card-art" src="{% static 'icons/cards_background/Expense breakdown.png' %}" alt="">
+                <div class="dashboard-panel-heading">
+                    <div>
                         <h2>Expense breakdown</h2>
                         <p class="panel-subtitle">Top expense categories for {{ month_label }}</p>
                     </div>
@@ -163,30 +195,13 @@
                     </div>
                 {% endif %}
             </article>
-        </section>
-
-        <section class="dashboard-panel chart-panel net-trend-panel">
-            <div class="dashboard-panel-heading">
-                <div>
-                    <p class="section-eyebrow">SAVINGS TREND</p>
-                    <h2>Monthly net cash flow</h2>
-                    <p class="panel-subtitle">Income minus expenses for each of the last six months</p>
-                </div>
-            </div>
-            <div class="chart-canvas-wrap net-trend-canvas-wrap">
-                <canvas id="netCashflowChart" role="img" aria-label="Line chart showing monthly net cash flow over the last six months"></canvas>
-            </div>
-        </section>
-
-        <section class="dashboard-insights-grid" aria-label="Financial insights">
-            <article class="dashboard-panel insight-panel">
+            <article class="dashboard-panel insight-panel savings-rate-panel sb-card">
+                <img class="dashboard-card-art" src="{% static 'icons/cards_background/Your savings rate.png' %}" alt="">
                 <div class="dashboard-panel-heading">
                     <div>
-                        <p class="section-eyebrow">SAVINGS PERFORMANCE</p>
                         <h2>Your savings rate</h2>
                         <p class="panel-subtitle">Based on this month's recorded income and expenses</p>
                     </div>
-                    <span class="insight-symbol">％</span>
                 </div>
 
                 {% if savings_rate != None %}
@@ -208,14 +223,13 @@
                 {% endif %}
             </article>
 
-            <article class="dashboard-panel insight-panel">
+            <article class="dashboard-panel insight-panel top-category-panel sb-card">
+                <img class="dashboard-card-art" src="{% static 'icons/cards_background/Where money goes.png' %}" alt="">
                 <div class="dashboard-panel-heading">
                     <div>
-                        <p class="section-eyebrow">TOP SPENDING CATEGORY</p>
                         <h2>Where money goes</h2>
                         <p class="panel-subtitle">Highest recorded expense category this month</p>
                     </div>
-                    <span class="insight-symbol">↘</span>
                 </div>
 
                 {% if top_expense_category %}
@@ -228,70 +242,18 @@
                     <p class="insight-explanation">No expense category has recorded spending this month.</p>
                 {% endif %}
             </article>
-
-            <article class="dashboard-panel insight-panel insight-alerts-panel">
-                <div class="dashboard-panel-heading">
-                    <div>
-                        <p class="section-eyebrow">ACCOUNT CHECK</p>
-                        <h2>Financial alerts</h2>
-                        <p class="panel-subtitle">Conditions based on your current records</p>
-                    </div>
-                    <span class="insight-symbol">!</span>
-                </div>
-
-                <div class="insight-alert-list">
-                    {% if monthly_net < 0 %}
-                        <div class="insight-alert alert-warning">
-                            <strong>Negative monthly cash flow</strong>
-                            <span>Expenses currently exceed income by {{ monthly_deficit|floatformat:3 }} {{ account.currency }}.</span>
-                        </div>
-                    {% endif %}
-
-                    {% for item in budget_items %}
-                        {% if item.status == "exceeded" %}
-                            <div class="insight-alert alert-danger">
-                                <strong>{{ item.category }} budget exceeded</strong>
-                                <span>Recorded spending is {{ item.usage|floatformat:1 }}% of its limit.</span>
-                            </div>
-                        {% elif item.status == "warning" %}
-                            <div class="insight-alert alert-warning">
-                                <strong>{{ item.category }} budget nearing limit</strong>
-                                <span>Recorded spending is {{ item.usage|floatformat:1 }}% of its limit.</span>
-                            </div>
-                        {% endif %}
-                    {% endfor %}
-
-                    {% if monthly_net >= 0 and not has_budget_alerts %}
-                        <div class="insight-alert alert-neutral">
-                            <strong>No budget warnings</strong>
-                            <span>
-                                {% if has_budgets %}
-                                    All tracked category budgets are below the warning threshold.
-                                {% else %}
-                                    Create a monthly budget to monitor category limits here.
-                                {% endif %}
-                            </span>
-                        </div>
-                    {% endif %}
-                </div>
-            </article>
         </section>
 
-        <section class="dashboard-panel recent-transactions-panel">
+        <section class="dashboard-panel recent-transactions-panel sb-card">
+            <img class="dashboard-card-art" src="{% static 'icons/cards_background/Recent transactions.png' %}" alt="">
             <div class="dashboard-panel-heading">
                 <div>
-                    <p class="section-eyebrow">LATEST ACTIVITY</p>
                     <h2>Recent transactions</h2>
-                    <p class="panel-subtitle">{{ total_transactions }} transaction{{ total_transactions|pluralize }} recorded in total</p>
-                </div>
-                <div class="recent-actions">
-                    <a class="text-link" href="{% url 'transaction-list' %}">View all →</a>
-                    <a class="button" href="{% url 'transaction-create' %}">+ Add transaction</a>
                 </div>
             </div>
 
             {% if recent_transactions %}
-                <div class="recent-table-wrap">
+                <div class="recent-table-wrap" tabindex="0" role="region" aria-label="Recent transactions">
                     <table class="recent-table">
                         <thead><tr><th>DATE</th><th>DESCRIPTION</th><th>CATEGORY</th><th>TYPE</th><th class="amount-column">AMOUNT</th></tr></thead>
                         <tbody>
@@ -316,17 +278,21 @@
             {% endif %}
         </section>
 
-        <section class="dashboard-shortcuts">
-            <a href="{% url 'transaction-list' %}" class="shortcut-card"><span class="icon icon-md text-gold">{% include 'icons/chart.svg' %}</span><div><strong>Transactions</strong><small>Review your financial activity</small></div><b>→</b></a>
-            <a href="{% url 'category-list' %}" class="shortcut-card"><span class="icon icon-md text-gold">{% include 'icons/wallet.svg' %}</span><div><strong>Categories</strong><small>Organize your transactions</small></div><b>→</b></a>
-            <a href="{% url 'budget-list' %}" class="shortcut-card"><span class="icon icon-md text-gold">{% include 'icons/budget.svg' %}</span><div><strong>Budgets</strong><small>Manage monthly spending limits</small></div><b>→</b></a>
-            <a href="{% url 'forecast-dashboard' %}" class="shortcut-card"><span class="icon icon-md text-gold">{% include 'icons/robot.svg' %}</span><div><strong>AI Forecasts</strong><small>Predict future income and expenses</small></div><b>→</b></a>
-        </section>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
     document.addEventListener("DOMContentLoaded", function () {
-        if (typeof Chart === "undefined") return;
+        const Chart = window.Chart;
+        if (typeof Chart !== "function") {
+            document.querySelectorAll(".account-dashboard .chart-canvas-wrap").forEach(function (chart) {
+                const message = document.createElement("p");
+                message.className = "panel-subtitle";
+                message.textContent = "Chart unavailable. Reload the dashboard to try again.";
+                chart.classList.replace("chart-canvas-wrap", "dashboard-inline-empty");
+                chart.replaceChildren(message);
+            });
+            return;
+        }
 
         const labels = {{ monthly_chart_labels_json|safe }};
         const incomeValues = {{ monthly_income_values_json|safe }};
@@ -492,10 +458,10 @@
     });
     </script>
     {% endif %}
+</div>
 {% else %}
     <section class="dashboard-hero">
         <div class="hero-copy">
-            <p class="hero-eyebrow">● Intelligent personal finance</p>
             <h1 class="hero-title">Take control of<br><span>your finances.</span></h1>
             <p class="hero-description">Track income, manage expenses, plan monthly budgets, and prepare for your financial future with SmartBudget AI.</p>
             <div class="button-row">
@@ -504,13 +470,12 @@
             </div>
         </div>
         <div class="hero-visual" aria-hidden="true"><div class="orbit"><span class="orbit-dot"></span><div class="orbit-core">SB</div></div></div>
-        <div class="hero-meta"><span>Personal finance management</span><span>Built for your next move ↗</span></div>
     </section>
     <section class="dashboard-grid" aria-label="SmartBudget features">
-        <a href="{% url 'signup' %}" class="card dashboard-card"><div class="dashboard-card-top"><span class="dashboard-icon">↗</span><span class="dashboard-label">Your activity</span></div><h2>Transactions</h2><p>Keep track of money coming in and going out.</p><span class="dashboard-card-link">Get started →</span></a>
-        <a href="{% url 'signup' %}" class="card dashboard-card"><div class="dashboard-card-top"><span class="dashboard-icon">⌘</span><span class="dashboard-label">Organization</span></div><h2>Categories</h2><p>Organize your income and expenses your way.</p><span class="dashboard-card-link">Get started →</span></a>
-        <a href="{% url 'signup' %}" class="card dashboard-card"><div class="dashboard-card-top"><span class="dashboard-icon">▥</span><span class="dashboard-label">Spending control</span></div><h2>Budgets</h2><p>Set monthly limits and monitor your spending.</p><span class="dashboard-card-link">Get started →</span></a>
-        <a href="{% url 'signup' %}" class="card dashboard-card"><div class="dashboard-card-top"><span class="dashboard-icon">🤖</span><span class="dashboard-label">Intelligence</span></div><h2>AI Forecasts</h2><p>Discover future income and expense predictions.</p><span class="dashboard-card-link">Get started →</span></a>
+        <a href="{% url 'signup' %}" class="card dashboard-card sb-card"><div class="dashboard-card-top"><img class="summary-card-icon" src="{% static 'icons/transaction history.png' %}" alt=""></div><h2>Transactions</h2><p>Keep track of money coming in and going out.</p><span class="dashboard-card-link">Get started →</span></a>
+        <a href="{% url 'signup' %}" class="card dashboard-card sb-card"><div class="dashboard-card-top"><img class="summary-card-icon" src="{% static 'icons/categorie.png' %}" alt=""></div><h2>Categories</h2><p>Organize your income and expenses your way.</p><span class="dashboard-card-link">Get started →</span></a>
+        <a href="{% url 'signup' %}" class="card dashboard-card sb-card"><div class="dashboard-card-top"><img class="summary-card-icon" src="{% static 'icons/budgets.png' %}" alt=""></div><h2>Budgets</h2><p>Set monthly limits and monitor your spending.</p><span class="dashboard-card-link">Get started →</span></a>
+        <a href="{% url 'signup' %}" class="card dashboard-card sb-card"><div class="dashboard-card-top"><img class="summary-card-icon" src="{% static 'icons/AI_forecasts.png' %}" alt=""></div><h2>AI Forecasts</h2><p>Discover future income and expense predictions.</p><span class="dashboard-card-link">Get started →</span></a>
     </section>
 {% endif %}
 {% endblock %}

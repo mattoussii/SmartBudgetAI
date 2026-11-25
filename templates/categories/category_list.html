@@ -14,35 +14,14 @@
     </section>
 
     <section class="category-summary-grid">
-        <article class="category-summary-card">
-            <span class="category-summary-icon" aria-hidden="true">⌘</span>
-            <div>
-                <p class="category-summary-label">TOTAL CATEGORIES</p>
-                <strong>{{ categories|length }}</strong>
-                <span>Across your account</span>
-            </div>
-        </article>
-        <article class="category-summary-card">
-            <span class="category-summary-icon category-income-icon" aria-hidden="true">↗</span>
-            <div>
-                <p class="category-summary-label">INCOME</p>
-                <strong>Money in</strong>
-                <span>Salary, freelance, and other income</span>
-            </div>
-        </article>
-        <article class="category-summary-card">
-            <span class="category-summary-icon category-expense-icon" aria-hidden="true">↘</span>
-            <div>
-                <p class="category-summary-label">EXPENSES</p>
-                <strong>Money out</strong>
-                <span>Food, transport, and other spending</span>
-            </div>
-        </article>
+        {% include 'components/summary_card.html' with icon='icons/categorie.png' label='Total categories' value=categories|length  only %}
+        {% include 'components/summary_card.html' with icon='icons/income.png' label='Income' value='Money in'  only %}
+        {% include 'components/summary_card.html' with icon='icons/expenses.png' label='Expenses' value='Money out'  only %}
     </section>
 
     {% regroup categories by type as category_groups %}
     {% for group in category_groups %}
-        <section class="category-section-panel">
+        <section class="category-section-panel sb-card">
             <div class="category-section-heading">
                 <div>
                     {% if group.grouper == "INCOME" %}
@@ -64,7 +43,7 @@
 
             <div class="category-card-grid">
                 {% for category in group.list %}
-                    <article class="category-item-card">
+                    <article class="category-item-card sb-card">
                         {% if category.type == "INCOME" %}
                             <div class="category-item-icon income-category-icon">↗</div>
                         {% else %}
@@ -79,7 +58,7 @@
             </div>
         </section>
     {% empty %}
-        <section class="category-first-empty">
+        <section class="category-first-empty sb-card">
             <h2>Start organizing your finances</h2>
             <p>Create your first income or expense category to make transaction tracking easier.</p>
             <a class="button" href="{% url 'category-create' %}">Create your first category</a>

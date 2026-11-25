@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Transactions | SmartBudget AI{% endblock %}
 
@@ -16,43 +17,13 @@
     </section>
 
     <section class="transaction-summary-grid" aria-label="Transaction summary">
-        <article class="transaction-summary-card">
-            <span class="transaction-summary-icon">▤</span>
-            <div>
-                <p class="transaction-summary-label">MATCHING RECORDS</p>
-                <strong>{{ filtered_count }}</strong>
-                <span>{% if has_filters %}Transactions matching your filters{% else %}All recorded transactions{% endif %}</span>
-            </div>
-        </article>
-        <article class="transaction-summary-card">
-            <span class="transaction-summary-icon income-summary-icon">↗</span>
-            <div>
-                <p class="transaction-summary-label">TOTAL INCOME</p>
-                <strong class="summary-income">{{ total_income|floatformat:3 }} <small>TND</small></strong>
-                <span>For the current result set</span>
-            </div>
-        </article>
-        <article class="transaction-summary-card">
-            <span class="transaction-summary-icon expense-summary-icon">↘</span>
-            <div>
-                <p class="transaction-summary-label">TOTAL EXPENSES</p>
-                <strong class="summary-expense">{{ total_expenses|floatformat:3 }} <small>TND</small></strong>
-                <span>For the current result set</span>
-            </div>
-        </article>
-        <article class="transaction-summary-card">
-            <span class="transaction-summary-icon net-summary-icon">⇄</span>
-            <div>
-                <p class="transaction-summary-label">NET TOTAL</p>
-                <strong class="{% if net_total < 0 %}summary-expense{% else %}summary-income{% endif %}">
-                    {{ net_total|floatformat:3 }} <small>TND</small>
-                </strong>
-                <span>Income minus expenses</span>
-            </div>
-        </article>
+        {% include 'components/summary_card.html' with icon='icons/matching record.png' label='Matching records' value=filtered_count  only %}
+        {% include 'components/summary_card.html' with icon='icons/income.png' label='Total income' value=total_income|floatformat:3 currency='TND' tone="positive" only %}
+        {% include 'components/summary_card.html' with icon='icons/expenses.png' label='Total expenses' value=total_expenses|floatformat:3 currency='TND' tone="negative" only %}
+        {% include 'components/summary_card.html' with icon='icons/monthly net.png' label='Net total' value=net_total|floatformat:3 currency='TND' signed_amount=net_total only %}
     </section>
 
-    <section class="transaction-filter-panel">
+    <section class="transaction-filter-panel sb-card">
         <div class="transaction-filter-heading">
             <div>
                 <p class="section-eyebrow">FIND A RECORD</p>
@@ -118,7 +89,7 @@
         {% endif %}
     </section>
 
-    <section class="transaction-history-panel">
+    <section class="transaction-history-panel sb-card">
         <div class="transaction-history-heading">
             <div>
                 <p class="section-eyebrow">YOUR RECORDS</p>
@@ -131,7 +102,7 @@
             <span class="transaction-count-pill">{{ filtered_count }} record{{ filtered_count|pluralize }}</span>
         </div>
 
-        <div class="transaction-table-wrap">
+        <div class="transaction-table-wrap" tabindex="0" role="region" aria-label="Transaction history">
             <table class="transaction-modern-table">
                 <thead>
                     <tr>

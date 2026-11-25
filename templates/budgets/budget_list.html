@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}My Budgets | SmartBudget AI{% endblock %}
 
@@ -14,38 +15,23 @@
     </section>
 
     <section class="budget-summary-grid" aria-label="Budget summary">
-        <article class="budget-summary-card">
-            <span class="budget-summary-icon" aria-hidden="true">▥</span>
-            <div>
-                <p class="budget-summary-label">BUDGETS TRACKED</p>
-                <strong>{{ budgets|length }}</strong>
-                <span>Monthly category limits</span>
-            </div>
-        </article>
-        <article class="budget-summary-card">
-            <span class="budget-summary-icon" aria-hidden="true">◷</span>
-            <div>
-                <p class="budget-summary-label">MONITORING</p>
-                <strong>Monthly</strong>
-                <span>Spending compared with each limit</span>
-            </div>
-        </article>
+        {% include 'components/summary_card.html' with icon='icons/Monthly category limits.png' label='Budgets tracked' value=budgets|length  only %}
+        {% include 'components/summary_card.html' with icon='icons/Spending compared with each limit.png' label='Monitoring' value='Monthly'  only %}
     </section>
 
-    <section class="budget-list-panel">
+    <section class="budget-list-panel sb-card">
         <div class="budget-list-heading">
             <div>
                 <p class="section-eyebrow">YOUR PLAN</p>
-                <h2>Budget overview</h2>
-                <p>Review how much you have spent and how much remains for each category.</p>
+                <h2 id="budget-overview-title">Budget overview</h2>
             </div>
             <span class="budget-count">{{ budgets|length }} budget{{ budgets|length|pluralize }}</span>
         </div>
 
         {% if budgets %}
-            <div class="budget-card-list">
+            <div class="budget-card-list" tabindex="0" role="region" aria-labelledby="budget-overview-title">
                 {% for budget in budgets %}
-                    <article class="budget-item-card budget-item-{{ budget.alert_status }}">
+                    <article class="budget-item-card budget-item-{{ budget.alert_status }} sb-card">
                         <div class="budget-item-top">
                             <div class="budget-category-block">
                                 <span class="budget-category-icon" aria-hidden="true">◈</span>

@@ -1,4 +1,28 @@
-/* Append to the END of static/css/smartbudget.css */
+.auth-showcase-image {
+    max-width: 280px;
+    margin: 20px auto;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+    z-index: 1;
+    position: relative;
+}
+
+.auth-login-layout .auth-showcase {
+    isolation: isolate;
+}
+
+.auth-login-layout .auth-showcase-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    margin: 0;
+    object-fit: cover;
+    opacity: .19;
+    filter: none;
+    pointer-events: none;
+    z-index: 0;
+}
 
 .auth-layout {
     display: grid;

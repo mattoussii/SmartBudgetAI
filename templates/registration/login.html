@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Log In | SmartBudget AI{% endblock %}
 
@@ -6,6 +7,7 @@
 <section class="auth-layout auth-login-layout">
     <aside class="auth-showcase">
         <a class="auth-mini-brand" href="{% url 'home' %}">SmartBudget <span>AI</span></a>
+        <img src="{% static 'icons/login.png' %}" alt="" class="auth-showcase-image">
         <div class="auth-showcase-content">
             <p class="section-eyebrow">YOUR FINANCES, IN FOCUS.</p>
             <h1>Welcome back<br><span>to your future.</span></h1>

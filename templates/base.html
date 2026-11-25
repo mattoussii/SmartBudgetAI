@@ -8,7 +8,9 @@
 
     <title>{% block title %}SmartBudget AI{% endblock %}</title>
 
-    <link rel="stylesheet" href="{% static 'css/smartbudget.css' %}?v=20261109f">
+    <link rel="stylesheet" href="{% static 'css/smartbudget.css' %}?v=20261124f">
+    <link rel="stylesheet" href="{% static 'css/components/card-ui.css' %}?v=20261124f">
+    <link rel="stylesheet" href="{% static 'css/components/card-backgrounds.css' %}?v=20261124f">
     {% block extra_css %}{% endblock %}
     {% block extra_head %}{% endblock %}
 </head>
@@ -115,7 +117,7 @@
     if (!coinsContainer) return;
 
     const coinTypes = ['gold', 'dollar', 'money', 'gem'];
-    const sizes = ['small', 'medium', 'large', 'xlarge'];
+    const sizes = ['small', 'medium', 'large', 'large'];
     const speeds = ['slow', 'medium-speed', 'fast'];
     const animations = ['float-coin', 'float-coin-slow', 'float-coin-zigzag'];
 
@@ -153,8 +155,7 @@
         coin.style.setProperty('--drift', drift + 'px');
 
         // Random animation
-        const animation = animations[Math.floor(Math.random() * animations.length)];
-        coin.style.animationName = animation;
+        coin.style.animationName = animations[Math.floor(Math.random() * animations.length)];
 
         // Random delay
         coin.style.animationDelay = Math.random() * 5 + 's';

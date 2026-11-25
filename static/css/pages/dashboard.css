@@ -7,19 +7,43 @@
 .dashboard-date-label,.stat-caption{font-size:9px;font-weight:850;letter-spacing:1.5px;color:#929bad}
 .dashboard-date strong{font-size:14px;color:var(--text,#f3f4f6)}
 .financial-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:18px}
-.financial-stat-card,.dashboard-panel,.dashboard-empty{min-width:0;border:1px solid var(--border,rgba(212,175,55,.2));border-radius:18px;background:linear-gradient(145deg,rgba(23,26,35,.96),rgba(13,15,21,.98));box-shadow:0 12px 30px rgba(0,0,0,.12)}
-.financial-stat-card{padding:20px}
-.stat-topline{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.stat-icon{display:grid;place-items:center;width:37px;height:37px;border:1px solid rgba(212,175,55,.25);border-radius:11px;background:rgba(212,175,55,.07);color:var(--gold-light,#f4d778);font-size:20px}
-.stat-value{margin:19px 0 5px;font-size:clamp(20px,2vw,27px);font-weight:850;letter-spacing:-.8px;overflow-wrap:anywhere}
-.stat-value small,.budget-total-row small{font-size:12px;font-weight:650;color:var(--muted,#9ca3af)}
-.stat-footnote{margin:0;color:var(--muted,#9ca3af);font-size:11px;line-height:1.5}
+.financial-stat-card,.dashboard-panel,.dashboard-empty{min-width:0;border:1px solid var(--border,rgba(212,175,55,.2));border-radius:18px;background:linear-gradient(145deg,rgba(23,26,35,.96),rgba(14,16,22,.96));box-shadow:0 12px 30px rgba(0,0,0,.12)}
+.financial-stat-card{padding:20px; aspect-ratio: 1 / 0.85; display: flex; flex-direction: column; justify-content: space-between;}
+.stat-topline{display:flex;align-items:center;justify-content:space-between;gap:8px; margin-bottom: auto;}
+.stat-caption{font-size:10px;font-weight:850;letter-spacing:1.5px;color:#ffffff; text-transform: uppercase;}
+.stat-icon{display:grid;place-items:center;width:56px;height:56px;border:1px solid rgba(212,175,55,.25);border-radius:14px;background:rgba(212,175,55,.12);color:var(--gold-light,#f4d778);font-size:24px; flex-shrink: 0;}
+.stat-icon-img { width: 36px; height: 36px; object-fit: contain; }
+.stat-value{margin:12px 0 2px;font-size:clamp(24px,2.5vw,32px);font-weight:850;letter-spacing:-.8px;overflow-wrap:anywhere; color: #ffffff;}
+.stat-value small,.budget-total-row small{font-size:14px;font-weight:650;color:rgba(255,255,255,0.6)}
+.stat-footnote{margin:0;color:rgba(255,255,255,0.5);font-size:11px;line-height:1.4}
 .income-stat .stat-icon{color:#45df91}.expense-stat .stat-icon{color:#ff7189}
 .positive-value{color:#45df91!important}.negative-value{color:#ff7189!important}
 .dashboard-main-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:17px;margin-bottom:17px}
 .dashboard-panel{padding:23px;margin-bottom:17px}
 .dashboard-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:23px}
-.dashboard-panel-heading h2{margin:5px 0 0;font-size:20px;letter-spacing:-.4px}
+.dashboard-panel-heading h2 {
+    margin: 5px 0 0;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #ffffff;
+}
+.section-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1.8px;
+    color: #f4d778;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+.heading-icon-img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
 .panel-period{padding:7px 11px;border:1px solid var(--border,rgba(212,175,55,.2));border-radius:30px;color:var(--gold-light,#f4d778);font-size:11px;font-weight:750}
 .cashflow-row{margin:20px 0}
 .cashflow-label{display:flex;justify-content:space-between;gap:10px;margin-bottom:9px;font-size:13px}
@@ -59,13 +83,63 @@
 .activity-pill{display:inline-flex;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:750;white-space:nowrap}
 .activity-income{background:rgba(34,197,120,.12);color:#55e6a0}
 .activity-expense{background:rgba(255,91,119,.12);color:#ff8298}
-.dashboard-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:18px}
-.shortcut-card{display:flex;align-items:center;gap:12px;padding:16px;border:1px solid var(--border,rgba(212,175,55,.2));border-radius:14px;background:rgba(18,21,29,.8);color:inherit;text-decoration:none;transition:transform .2s,border-color .2s}
-.shortcut-card:hover{transform:translateY(-3px);border-color:var(--gold,#d4af37)}
-.shortcut-card>span{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:rgba(212,175,55,.08);color:var(--gold-light,#f4d778);font-size:19px}
-.shortcut-card div{display:grid;gap:4px;flex:1;min-width:0}
-.shortcut-card strong{font-size:12px}.shortcut-card small{color:var(--muted,#9ca3af);font-size:10px}
-.shortcut-card>b{color:var(--gold-light,#f4d778)}
+.dashboard-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+.shortcut-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    border: 1px solid var(--border, rgba(212, 175, 55, 0.2));
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(23, 26, 35, 0.96), rgba(14, 16, 22, 0.96));
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.2s, border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+.shortcut-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold, #d4af37);
+}
+.shortcut-card-icon {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: rgba(212, 175, 55, 0.15);
+    flex-shrink: 0;
+}
+.shortcut-card-icon img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+}
+.shortcut-card div {
+    display: grid;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+}
+.shortcut-card strong {
+    font-size: 18px;
+    font-weight: 800;
+    color: #ffffff;
+}
+.shortcut-card small {
+    color: var(--muted, #9ca3af);
+    font-size: 11px;
+}
+.shortcut-card b {
+    color: var(--gold-light, #f4d778);
+    font-size: 18px;
+}
 .dashboard-empty{padding:30px;margin:25px 0}
 .dashboard-empty-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:rgba(244,201,93,.1);color:#f4c95d;font-size:22px}
 .dashboard-empty h2{margin:15px 0 8px}.dashboard-empty p{color:var(--muted,#9ca3af);line-height:1.6}
