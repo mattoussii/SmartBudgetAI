@@ -21,6 +21,15 @@ Recent application screenshots demonstrate the financial dashboard, transaction 
 
 The application screenshots represent a newer development state than this public source snapshot. Forecasting and export source modules still need to be synchronized with GitHub. Other pages remain under refinement.
 
+### Screenshots
+
+Click any preview to open the full image. Account and financial details have been masked or cropped for public presentation.
+
+| Financial dashboard | Forecasting | Authentication |
+| :---: | :---: | :---: |
+| [![Dashboard](docs/screenshots/dashboard.webp)](docs/screenshots/dashboard.webp) | [![Moving-average forecasts](docs/screenshots/forecast.webp)](docs/screenshots/forecast.webp) | [![Login](docs/screenshots/login.webp)](docs/screenshots/login.webp) |
+| Cash flow and budget monitoring | Projected income and expenses | Login interface |
+
 ## Current implementation
 
 | Area | Repository evidence |
