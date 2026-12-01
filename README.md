@@ -4,7 +4,7 @@
 ![Status](https://img.shields.io/badge/Status-In%20development-0D9488?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Django](https://img.shields.io/badge/Django-092E20?style=flat-square&logo=django)
-![Machine Learning](https://img.shields.io/badge/ML-Planned-164E63?style=flat-square)
+![Machine Learning](https://img.shields.io/badge/Forecasting-Moving%20Average-164E63?style=flat-square)
 
 [Engineering portfolio](https://mattoussii.github.io) · [Author profile](https://github.com/mattoussii)
 </div>
@@ -14,6 +14,12 @@
 SmartBudgetAI is an engineering project exploring how personal finance management can be enhanced with machine learning. Its goal is to bring transaction tracking, monthly budgets, financial analytics and predictive insights into a single web application.
 
 The project is under active development. The current repository contains the core Django application and financial data models; the full forecasting and export modules are not yet included.
+
+## Application preview
+
+Recent application screenshots demonstrate the financial dashboard, transaction search and filtering, login interface, and AI Forecasts screen. The forecasting screen identifies its method as **Baseline Moving Average v1.0**, displays projected income, expenses and balance, and records prediction history. This is a statistical baseline, not evidence of a trained advanced ML model or measured prediction accuracy.
+
+The application screenshots represent a newer development state than this public source snapshot. Forecasting and export source modules still need to be synchronized with GitHub. Other pages remain under refinement.
 
 ## Current implementation
 
@@ -89,7 +95,7 @@ These commands have not been executed against this snapshot. Do not deploy with 
 
 - [ ] Restore and validate missing forecasting and export modules.
 - [ ] Verify a clean installation and document environment configuration.
-- [ ] Implement and evaluate spending prediction using appropriate historical data.
+- [ ] Synchronize the moving-average forecasting implementation and evaluate its predictions using historical data.
 - [ ] Explore automatic expense classification and unusual expense detection.
 - [ ] Develop personalized budget recommendations.
 - [ ] Add automated tests, evaluation metrics and real application screenshots.
