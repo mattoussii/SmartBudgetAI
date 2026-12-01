@@ -1,0 +1,105 @@
+<div align="center">
+<img src="docs/banner.svg" width="100%" alt="SmartBudgetAI — personal finance engineering project" />
+
+![Status](https://img.shields.io/badge/Status-In%20development-0D9488?style=for-the-badge)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/Django-092E20?style=flat-square&logo=django)
+![Machine Learning](https://img.shields.io/badge/ML-Planned-164E63?style=flat-square)
+
+[Engineering portfolio](https://mattoussii.github.io) · [Author profile](https://github.com/mattoussii)
+</div>
+
+## Overview
+
+SmartBudgetAI is an engineering project exploring how personal finance management can be enhanced with machine learning. Its goal is to bring transaction tracking, monthly budgets, financial analytics and predictive insights into a single web application.
+
+The project is under active development. The current repository contains the core Django application and financial data models; the full forecasting and export modules are not yet included.
+
+## Current implementation
+
+| Area | Repository evidence |
+|---|---|
+| Authentication | Signup, login and logout routes and templates |
+| Transactions | Income/expense models, listing, creation, editing and deletion views |
+| Categories | User-specific income and expense categories |
+| Budgets | Monthly category budget models and management views |
+| Dashboard | Financial summary and dashboard template |
+| Forecast storage | Forecast model for periods, predicted and actual amounts, model metadata and status |
+| Exports | CSV and Excel routes are declared; supporting module is missing |
+| ML forecasting | Integration points exist; forecasting implementation is not included |
+
+## Application architecture
+
+The diagram describes the current application structure and planned integration, not a deployed system.
+
+```mermaid
+flowchart TD
+    U[User] --> W[Django views and templates]
+    W --> A[Authentication]
+    W --> C[Finance core]
+    C --> D[Account, Category, Transaction, Budget models]
+    C --> S[Financial dashboard]
+    F[Planned ML forecasting module] -.-> M[Forecast model]
+    M -.-> S
+    E[Pending export module] -.-> C
+```
+
+## Technology stack
+
+- **Backend:** Python, Django, Django ORM
+- **Frontend:** HTML templates, CSS
+- **Data and ML dependencies:** NumPy, pandas, scikit-learn (listed in requirements; ML implementation not yet verified)
+- **Data modeling:** Decimal monetary values, relational models and database constraints
+- **Version control:** Git and GitHub
+
+## Repository structure
+
+```text
+SmartBudgetAI/
+├── config/             # Django configuration and URL routing
+├── core/               # Finance models, forms and views
+├── static/css/         # Modular styling
+├── templates/          # Dashboard, authentication and finance screens
+├── docs/               # Project documentation assets
+├── manage.py
+└── requirements.txt
+```
+
+## Getting started
+
+This repository is a development snapshot, not a verified runnable release. Before starting the server, restore the missing `forecasting` package and `core/views_export.py` module, review local configuration, and confirm that the pinned dependencies are installable.
+
+Once those prerequisites are satisfied, the intended local Django workflow is:
+
+```bash
+git clone https://github.com/mattoussii/SmartBudgetAI.git
+cd SmartBudgetAI
+python -m venv .venv
+# Linux/macOS: source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python manage.py check
+python manage.py migrate
+python manage.py runserver
+```
+
+These commands have not been executed against this snapshot. Do not deploy with development settings or real personal financial data.
+
+## Development roadmap
+
+- [ ] Restore and validate missing forecasting and export modules.
+- [ ] Verify a clean installation and document environment configuration.
+- [ ] Implement and evaluate spending prediction using appropriate historical data.
+- [ ] Explore automatic expense classification and unusual expense detection.
+- [ ] Develop personalized budget recommendations.
+- [ ] Add automated tests, evaluation metrics and real application screenshots.
+
+## Engineering focus
+
+The project explores relational financial data modeling, Django application design, data aggregation, and the integration of predictive models into user-facing software. No model accuracy, production deployment or performance results are claimed at this stage.
+
+## Author
+
+**Aymen Mattoussi** — Data Science & AI Engineering Student.
+
+[Portfolio](https://mattoussii.github.io) · [LinkedIn](https://www.linkedin.com/in/aymen-mattoussi-91383a23b/)
