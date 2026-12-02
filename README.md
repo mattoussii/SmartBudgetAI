@@ -23,12 +23,17 @@ The application screenshots represent a newer development state than this public
 
 ### Screenshots
 
-Click any preview to open the full image. Account and financial details have been masked or cropped for public presentation.
+Click any preview to open the full image. Account identifiers and exact financial figures are masked for public viewing.
 
-| Financial dashboard | Forecasting | Authentication |
-| :---: | :---: | :---: |
-| [![Dashboard](docs/screenshots/dashboard.webp)](docs/screenshots/dashboard.webp) | [![Moving-average forecasts](docs/screenshots/forecast.webp)](docs/screenshots/forecast.webp) | [![Login](docs/screenshots/login.webp)](docs/screenshots/login.webp) |
-| Cash flow and budget monitoring | Projected income and expenses | Login interface |
+| Financial dashboard | Transactions |
+| :---: | :---: |
+| [<img src="docs/screenshots/dashboard.webp" width="320" alt="SmartBudgetAI dashboard with cash flow charts and budget overview">](docs/screenshots/dashboard.webp) | [<img src="docs/screenshots/transactions.webp" width="320" alt="SmartBudgetAI transactions with filters and export controls">](docs/screenshots/transactions.webp) |
+| Cash flow charts, budget monitoring and recent activity | Transaction history, search, filters and CSV or Excel export controls |
+
+| Forecasting | Authentication |
+| :---: | :---: |
+| [<img src="docs/screenshots/forecast.webp" width="320" alt="SmartBudgetAI moving-average forecast and prediction history">](docs/screenshots/forecast.webp) | [<img src="docs/screenshots/login.webp" width="320" alt="SmartBudgetAI login screen">](docs/screenshots/login.webp) |
+| Moving-average projections and forecast history | Sign-in screen |
 
 ## Current implementation
 
