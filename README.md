@@ -1,5 +1,7 @@
 <div align="center">
-<img src="docs/banner.svg" width="100%" alt="SmartBudgetAI — personal finance engineering project" />
+<img src="docs/screenshots/logo.webp" width="128" alt="SmartBudgetAI gold cat logo" />
+
+# SmartBudgetAI
 
 ![Status](https://img.shields.io/badge/Status-In%20development-0D9488?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
@@ -17,23 +19,33 @@ The project is under active development. The current repository contains the cor
 
 ## Application preview
 
-Recent application screenshots demonstrate the financial dashboard, transaction search and filtering, login interface, and AI Forecasts screen. The forecasting screen identifies its method as **Baseline Moving Average v1.0**, displays projected income, expenses and balance, and records prediction history. This is a statistical baseline, not evidence of a trained advanced ML model or measured prediction accuracy.
+The application walkthrough covers sign-up, login, the financial dashboard, transactions, categories, budgets, and AI Forecasts. The forecasting screen identifies its method as **Baseline Moving Average v1.0**, displays projected income, expenses and balance, and records prediction history. This is a statistical baseline, not evidence of a trained advanced ML model or measured prediction accuracy.
 
 The application screenshots represent a newer development state than this public source snapshot. Forecasting and export source modules still need to be synchronized with GitHub. Other pages remain under refinement.
 
+### Illustrated project report
+
+[Open the 15-page illustrated report](docs/SmartBudgetAI_Project_Report_Illustrated.pdf). It covers the app walkthrough, Django class diagram, moving-average calculation, forecast screens, optional ML pipeline, and backtest notes.
+
 ### Screenshots
 
-Click any preview to open the full image. Account identifiers and exact financial figures are masked for public viewing.
+Click any preview to open the full image.
 
 | Financial dashboard | Transactions |
 | :---: | :---: |
-| [<img src="docs/screenshots/dashboard.webp" width="320" alt="SmartBudgetAI dashboard with cash flow charts and budget overview">](docs/screenshots/dashboard.webp) | [<img src="docs/screenshots/transactions.webp" width="320" alt="SmartBudgetAI transactions with filters and export controls">](docs/screenshots/transactions.webp) |
-| Cash flow charts, budget monitoring and recent activity | Transaction history, search, filters and CSV or Excel export controls |
+| [<img src="docs/screenshots/dashboard.webp" width="320" alt="Financial dashboard">](docs/screenshots/dashboard.webp) | [<img src="docs/screenshots/transactions.webp" width="320" alt="Transactions">](docs/screenshots/transactions.webp) |
 
-| Forecasting | Authentication |
+| Budgets | Categories |
 | :---: | :---: |
-| [<img src="docs/screenshots/forecast.webp" width="320" alt="SmartBudgetAI moving-average forecast and prediction history">](docs/screenshots/forecast.webp) | [<img src="docs/screenshots/login.webp" width="320" alt="SmartBudgetAI login screen">](docs/screenshots/login.webp) |
-| Moving-average projections and forecast history | Sign-in screen |
+| [<img src="docs/screenshots/budgets.webp" width="320" alt="Budgets">](docs/screenshots/budgets.webp) | [<img src="docs/screenshots/categories.webp" width="320" alt="Categories">](docs/screenshots/categories.webp) |
+
+| AI Forecasts | Login |
+| :---: | :---: |
+| [<img src="docs/screenshots/forecast.webp" width="320" alt="AI Forecasts">](docs/screenshots/forecast.webp) | [<img src="docs/screenshots/login.webp" width="320" alt="Login">](docs/screenshots/login.webp) |
+
+| Sign-up |  |
+| :---: | :---: |
+| [<img src="docs/screenshots/get-started.webp" width="320" alt="Sign-up">](docs/screenshots/get-started.webp) |  |
 
 ## Current implementation
 
@@ -112,7 +124,7 @@ These commands have not been executed against this snapshot. Do not deploy with 
 - [ ] Synchronize the moving-average forecasting implementation and evaluate its predictions using historical data.
 - [ ] Explore automatic expense classification and unusual expense detection.
 - [ ] Develop personalized budget recommendations.
-- [ ] Add automated tests, evaluation metrics and real application screenshots.
+- [ ] Add automated tests, and evaluation metrics.
 
 ## Engineering focus
 
@@ -120,6 +132,6 @@ The project explores relational financial data modeling, Django application desi
 
 ## Author
 
-**Aymen Mattoussi** — Data Science & AI Engineering Student.
+**Aymen Mattoussi** — Applied Data Science & AI.
 
 [Portfolio](https://mattoussii.github.io) · [LinkedIn](https://www.linkedin.com/in/aymen-mattoussi-91383a23b/)
