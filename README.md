@@ -8,7 +8,7 @@
 ![Django](https://img.shields.io/badge/Django-092E20?style=flat-square&logo=django)
 ![Machine Learning](https://img.shields.io/badge/Forecasting-Moving%20Average-164E63?style=flat-square)
 
-[Engineering portfolio](https://mattoussii.github.io) · [Author profile](https://github.com/mattoussii)
+[Engineering portfolio](https://aymen-mattoussi-portfolio.pages.dev) · [Author profile](https://github.com/mattoussii)
 </div>
 
 ## Overview
@@ -134,4 +134,4 @@ The project explores relational financial data modeling, Django application desi
 
 **Aymen Mattoussi** — Applied Data Science & AI.
 
-[Portfolio](https://mattoussii.github.io) · [LinkedIn](https://www.linkedin.com/in/aymen-mattoussi-91383a23b/)
+[Portfolio](https://aymen-mattoussi-portfolio.pages.dev) · [LinkedIn](https://www.linkedin.com/in/aymen-mattoussi-91383a23b/)
